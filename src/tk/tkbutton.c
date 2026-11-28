@@ -307,7 +307,7 @@ static char *optionStrings[] = {
     "activate, configure, deactivate, deselect, flash, invoke, or select"
 };
 
-static int ButtonUpdateTime = 200; // Added by Don.
+static int ButtonUpdateTime = 200; /* Added by Don. */
 
 /*
  * Forward declarations for procedures defined later in this file:
@@ -431,7 +431,7 @@ Tk_ButtonCmd(clientData, interp, argc, argv)
     butPtr->updateTimerToken = 0;
 
     Tk_SetClass(new, classNames[type]);
-//fprintf(stderr, "ButtonWidgetCmd Made %s %s\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin));
+/*fprintf(stderr, "ButtonWidgetCmd Made %s %s\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin)); */
     Tk_CreateEventHandler(butPtr->tkwin, ExposureMask|StructureNotifyMask,
 	    ButtonEventProc, (ClientData) butPtr);
     Tcl_CreateCommand(interp, Tk_PathName(butPtr->tkwin), ButtonWidgetCmd,
@@ -603,9 +603,9 @@ ButtonWidgetCmd(clientData, interp, argc, argv)
 
     redisplay:
     if (Tk_IsMapped(butPtr->tkwin) && !(butPtr->flags & REDRAW_PENDING)) {
-//Tk_TimerToken last = butPtr->updateTimerToken;
+/*Tk_TimerToken last = butPtr->updateTimerToken; */
 	butPtr->flags |= REDRAW_PENDING;
-//	Tk_DoWhenIdle(DisplayButton, (ClientData) butPtr);
+/*	Tk_DoWhenIdle(DisplayButton, (ClientData) butPtr); */
 	assert(butPtr->updateTimerToken == 0);
 	if (butPtr->updateTimerToken == 0) {
 	  butPtr->updateTimerToken =
@@ -614,7 +614,7 @@ ButtonWidgetCmd(clientData, interp, argc, argv)
 	      DisplayButton,
 	      (ClientData) butPtr);
 	}
-//fprintf(stderr, "ButtonWidgetCmd Set Timer %s %s was %d now %d\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), last, butPtr->updateTimerToken);
+/*fprintf(stderr, "ButtonWidgetCmd Set Timer %s %s was %d now %d\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), last, butPtr->updateTimerToken); */
     }
     Tk_Release((ClientData) butPtr);
     return TCL_OK;
@@ -720,7 +720,7 @@ DestroyButton(clientData)
     }
     if (butPtr->updateTimerToken != NULL) {
 	Tk_DeleteTimerHandler(butPtr->updateTimerToken);
-//fprintf(stderr, "DestroyButton Delete Timer was %d now 0\n", butPtr->updateTimerToken);
+/*fprintf(stderr, "DestroyButton Delete Timer was %d now 0\n", butPtr->updateTimerToken); */
 	butPtr->updateTimerToken = 0;
 
     }
@@ -941,9 +941,9 @@ ConfigureButton(interp, butPtr, argc, argv, flags)
      */
 
     if (Tk_IsMapped(butPtr->tkwin) && !(butPtr->flags & REDRAW_PENDING)) {
-//Tk_TimerToken last = butPtr->updateTimerToken;
+/*Tk_TimerToken last = butPtr->updateTimerToken; */
 	butPtr->flags |= REDRAW_PENDING;
-//	Tk_DoWhenIdle(DisplayButton, (ClientData) butPtr);
+/*	Tk_DoWhenIdle(DisplayButton, (ClientData) butPtr); */
 	assert(butPtr->updateTimerToken == 0);
 	if (butPtr->updateTimerToken == 0) {
 	  butPtr->updateTimerToken =
@@ -952,7 +952,7 @@ ConfigureButton(interp, butPtr, argc, argv, flags)
 	      DisplayButton,
 	      (ClientData) butPtr);
 	}
-//fprintf(stderr, "ConfigureButton Set Timer %s %s was %d now %d\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), last, butPtr->updateTimerToken);
+/*fprintf(stderr, "ConfigureButton Set Timer %s %s was %d now %d\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), last, butPtr->updateTimerToken); */
     }
 
     return TCL_OK;
@@ -988,7 +988,7 @@ DisplayButton(clientData)
     int y;
     register Tk_Window tkwin = butPtr->tkwin;
 
-//fprintf(stderr, "DisplayButton Handled Timer %s %s was %d now 0\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), butPtr->updateTimerToken);
+/*fprintf(stderr, "DisplayButton Handled Timer %s %s was %d now 0\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), butPtr->updateTimerToken); */
 
     assert(butPtr->updateTimerToken != 0);
     butPtr->updateTimerToken = 0;
@@ -1227,9 +1227,9 @@ ButtonEventProc(clientData, eventPtr)
     Button *butPtr = (Button *) clientData;
     if ((eventPtr->type == Expose) && (eventPtr->xexpose.count == 0)) {
 	if ((butPtr->tkwin != NULL) && !(butPtr->flags & REDRAW_PENDING)) {
-//Tk_TimerToken last = butPtr->updateTimerToken;
+/*Tk_TimerToken last = butPtr->updateTimerToken; */
 	    butPtr->flags |= REDRAW_PENDING;
-//	    Tk_DoWhenIdle(DisplayButton, (ClientData) butPtr);
+/*	    Tk_DoWhenIdle(DisplayButton, (ClientData) butPtr); */
 	    assert(butPtr->updateTimerToken == NULL);
 	    if (butPtr->updateTimerToken == NULL) {
 	      butPtr->updateTimerToken =
@@ -1237,15 +1237,15 @@ ButtonEventProc(clientData, eventPtr)
 		  ButtonUpdateTime,
 		  DisplayButton,
 		  (ClientData) butPtr);
-	    } // if
-//fprintf(stderr, "ButtonEventProc Expose Set Timer %s %s was %d now %d\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), last, butPtr->updateTimerToken);
+	    } /* if */
+/*fprintf(stderr, "ButtonEventProc Expose Set Timer %s %s was %d now %d\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), last, butPtr->updateTimerToken); */
 	}
     } else if (eventPtr->type == DestroyNotify) {
 	Tcl_DeleteCommand(butPtr->interp, Tk_PathName(butPtr->tkwin));
 	butPtr->tkwin = NULL;
 	if (butPtr->flags & REDRAW_PENDING) {
-//fprintf(stderr, "ButtonEventProc Destroy Timer was %d now 0\n", butPtr->updateTimerToken);
-//	    Tk_CancelIdleCall(DisplayButton, (ClientData) butPtr);
+/*fprintf(stderr, "ButtonEventProc Destroy Timer was %d now 0\n", butPtr->updateTimerToken); */
+/*	    Tk_CancelIdleCall(DisplayButton, (ClientData) butPtr); */
 	    butPtr->flags &= ~REDRAW_PENDING;
 	    assert(butPtr->updateTimerToken != NULL);
 	    if (butPtr->updateTimerToken != NULL) {
@@ -1453,9 +1453,9 @@ ButtonVarProc(clientData, interp, name1, name2, flags)
     redisplay:
     if ((butPtr->tkwin != NULL) && Tk_IsMapped(butPtr->tkwin)
 	    && !(butPtr->flags & REDRAW_PENDING)) {
-//Tk_TimerToken last = butPtr->updateTimerToken;
+/*Tk_TimerToken last = butPtr->updateTimerToken; */
 	butPtr->flags |= REDRAW_PENDING;
-//	Tk_DoWhenIdle(DisplayButton, (ClientData) butPtr);
+/*	Tk_DoWhenIdle(DisplayButton, (ClientData) butPtr); */
 	assert(butPtr->updateTimerToken == NULL);
 	if (butPtr->updateTimerToken == NULL) {
 	    butPtr->updateTimerToken =
@@ -1464,7 +1464,7 @@ ButtonVarProc(clientData, interp, name1, name2, flags)
 		DisplayButton,
 		(ClientData) butPtr);
 	}
-//fprintf(stderr, "ButtonVarProc Set Timer %s %s was %d now %d\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), last, butPtr->updateTimerToken);
+/*fprintf(stderr, "ButtonVarProc Set Timer %s %s was %d now %d\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), last, butPtr->updateTimerToken); */
     }
     return (char *) NULL;
 }
@@ -1528,9 +1528,9 @@ ButtonTextVarProc(clientData, interp, name1, name2, flags)
 
     if ((butPtr->tkwin != NULL) && Tk_IsMapped(butPtr->tkwin)
 	    && !(butPtr->flags & REDRAW_PENDING)) {
-//Tk_TimerToken last = butPtr->updateTimerToken;
+/*Tk_TimerToken last = butPtr->updateTimerToken; */
 	butPtr->flags |= REDRAW_PENDING;
-//	Tk_DoWhenIdle(DisplayButton, (ClientData) butPtr);
+/*	Tk_DoWhenIdle(DisplayButton, (ClientData) butPtr); */
 	assert(butPtr->updateTimerToken == NULL);
 	if (butPtr->updateTimerToken == NULL) {
 	    butPtr->updateTimerToken =
@@ -1539,7 +1539,7 @@ ButtonTextVarProc(clientData, interp, name1, name2, flags)
 		DisplayButton,
 		(ClientData) butPtr);
 	}
-//fprintf(stderr, "ButtonTextVarProc Set Timer %s %s was %d now %d\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), last, butPtr->updateTimerToken);
+/*fprintf(stderr, "ButtonTextVarProc Set Timer %s %s was %d now %d\n", Tk_Class(butPtr->tkwin), Tk_PathName(butPtr->tkwin), last, butPtr->updateTimerToken); */
     }
     return (char *) NULL;
 }

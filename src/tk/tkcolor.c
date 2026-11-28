@@ -498,7 +498,7 @@ Tk_VisInfo(Screen *screen)
 	    info->pixmap = XCreatePixmap(screen->display,
 					 RootWindowOfScreen(screen),
 					 1, 1, 8);
-//fprintf(stderr, "TK_CreateColormap %d\n", TK_CreateColormap);
+/*fprintf(stderr, "TK_CreateColormap %d\n", TK_CreateColormap); */
 	    if ((TK_CreateColormap == 0) &&
 		(info->visual == DefaultVisualOfScreen(screen))) {
 	      info->colormap = DefaultColormapOfScreen(screen);

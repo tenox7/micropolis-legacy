@@ -184,7 +184,7 @@ InvalidateMaps()
 {
   SimView *view;
 
-//fprintf(stderr, "InvalidateMaps\n");
+/*fprintf(stderr, "InvalidateMaps\n"); */
   for (view = sim->map; view != NULL; view = view->next) {
     view->invalid = 1;
     view->skip = 0;
@@ -198,7 +198,7 @@ InvalidateEditors()
 {
   SimView *view;
 
-//fprintf(stderr, "InvalidateEditors\n");
+/*fprintf(stderr, "InvalidateEditors\n"); */
   for (view = sim->editor; view != NULL; view = view->next) {
     view->invalid = 1;
     view->skip = 0;
@@ -212,7 +212,7 @@ RedrawMaps()
 {
   SimView *view;
 
-//fprintf(stderr, "RedrawMaps\n");
+/*fprintf(stderr, "RedrawMaps\n"); */
 
   for (view = sim->map; view != NULL; view = view->next) {
     view->skip = 0;
@@ -226,7 +226,7 @@ RedrawEditors()
 {
   SimView *view;
 
-//fprintf(stderr, "RedrawEditors\n");
+/*fprintf(stderr, "RedrawEditors\n"); */
 
   for (view = sim->editor; view != NULL; view = view->next) {
     view->skip = 0;
@@ -253,7 +253,7 @@ DisplayTileView(ClientData clientData)
       DoUpdateEditor(view);
       break;
     case Map_Class:
-//fprintf(stderr, "DisplayTileView\n");
+/*fprintf(stderr, "DisplayTileView\n"); */
       view->skip = 0;
       view->update = 1;
       DoUpdateMap(view);
@@ -447,7 +447,7 @@ StdinProc(ClientData clientData, int mask)
     if (fgets(line, 200, stdin) == NULL) {
       if (!gotPartial) {
 	if (sim_tty) {
-	  sim_exit(0); // Just sets tkMustExit and ExitReturn
+	  sim_exit(0); /* Just sets tkMustExit and ExitReturn */
 	  return;
 	} else {
 	  Tk_DeleteFileHandler(0);
@@ -601,7 +601,7 @@ FixMicropolisTimer()
 static void
 DelayedUpdate(ClientData clientData)
 {
-//fprintf(stderr, "DelayedUpdate\n");
+/*fprintf(stderr, "DelayedUpdate\n"); */
   UpdateDelayed = 0;
   sim_skip = 0;
   sim_update();
@@ -687,7 +687,7 @@ tk_main()
   MainWindow = Tk_CreateMainWindow(tk_mainInterp, FirstDisplay, "Micropolis");
   if (MainWindow == NULL) {
     fprintf(stderr, "%s\n", tk_mainInterp->result);
-    sim_really_exit(1); // Just sets tkMustExit and ExitReturn
+    sim_really_exit(1); /* Just sets tkMustExit and ExitReturn */
   }
   Tk_SetClass(MainWindow, "Tk");
   Tk_CreateEventHandler(MainWindow, StructureNotifyMask,
@@ -728,7 +728,7 @@ tk_main()
   sprintf(initCmd, "source %s/simcity.tcl", ResourceDir);
   filename2UNIX(initCmd);
   if (Eval(initCmd)) {
-    sim_exit(1); // Just sets tkMustExit and ExitReturn
+    sim_exit(1); /* Just sets tkMustExit and ExitReturn */
     goto bail;
   }
 
@@ -746,7 +746,7 @@ tk_main()
 	    HomeDir, ResourceDir, HostName ? HostName : "");
     filename2UNIX(buf);
     if (Eval(buf) != TCL_OK) {
-      sim_exit(1); // Just sets tkMustExit and ExitReturn
+      sim_exit(1); /* Just sets tkMustExit and ExitReturn */
       goto bail;
     }
   }
@@ -758,7 +758,7 @@ tk_main()
 
   Tk_MainLoop();
 
-  sim_exit(0); // Just sets tkMustExit and ExitReturn
+  sim_exit(0); /* Just sets tkMustExit and ExitReturn */
 
  bail:
 

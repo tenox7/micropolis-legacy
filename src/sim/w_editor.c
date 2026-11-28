@@ -114,7 +114,7 @@ int EditorCmdSkip(VIEW_ARGS)
     if (Tcl_GetInt(interp, argv[2], &val) != TCL_OK) {
       return TCL_ERROR;
     }
-    view->skip = view->skips = val; // XXX? why setting skips too?
+    view->skip = view->skips = val; /* XXX? why setting skips too? */
   }
   sprintf(interp->result, "%d", view->skips);
   return TCL_OK;
@@ -682,7 +682,7 @@ int EditorCmdWriteJpeg(VIEW_ARGS)
     return TCL_ERROR;
   }
 
-  // Write a jpeg file of this view.
+  /* Write a jpeg file of this view. */
 
   return TCL_OK;
 }
@@ -785,7 +785,7 @@ DoUpdateEditor(SimView *view)
   }
 
   if ((!ShakeNow) &&
-//      (!view->invalid) &&
+/*      (!view->invalid) && */
       (!view->update) &&
       (sim_skips ||
        view->skips)) {

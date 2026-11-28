@@ -663,7 +663,7 @@ DoResizeView(SimView *view, int w, int h)
 	fprintf(stderr,
 		"Sorry, Micropolis can't create a pixmap on X display \"%s\"!\n",
 		view->x->display);
-	sim_exit(1); // Just sets tkMustExit and ExitReturn
+	sim_exit(1); /* Just sets tkMustExit and ExitReturn */
 	return;
       }
     }
@@ -687,7 +687,7 @@ DoResizeView(SimView *view, int w, int h)
 	fprintf(stderr,
 		"Sorry, Micropolis couldn't create a pixmap on X display \"%s\"!\n",
 		view->x->display);
-	sim_exit(1); // Just sets tkMustExit and ExitReturn
+	sim_exit(1); /* Just sets tkMustExit and ExitReturn */
 	return;
       }
     }
@@ -705,7 +705,7 @@ DoResizeView(SimView *view, int w, int h)
 	fprintf(stderr,
 		"Sorry, Micropolis couldn't create another pixmap on X display \"%s\".\n",
 		view->x->display);
-	sim_exit(1); // Just sets tkMustExit and ExitReturn
+	sim_exit(1); /* Just sets tkMustExit and ExitReturn */
 	return;
       }
       if (view->x->overlay_gc == NULL) {
@@ -793,7 +793,7 @@ DoResizeView(SimView *view, int w, int h)
     case 24:
       /* XXX: TODO: 24 and 32 bit support */
       view->pixel_bytes = 4;
-      //view->pixel_bytes = 3;
+      /*view->pixel_bytes = 3; */
       view->depth = 24;
       break;
 
@@ -808,7 +808,7 @@ DoResizeView(SimView *view, int w, int h)
       view->depth = 0;
       break;
 
-    } // switch
+    } /* switch */
 
     view->shminfo->shmid = shmget(IPC_PRIVATE,
 				  (view->line_bytes *
@@ -875,7 +875,7 @@ DoResizeView(SimView *view, int w, int h)
 	view->pixmap = None;
 	if (attached) {
           XShmDetach(view->x->dpy, view->shminfo);
-	} // if
+	} /* if */
         result = shmdt(view->shminfo->shmaddr);
         result = shmctl(view->shminfo->shmid, IPC_RMID, 0);
         ckfree(view->shminfo);
@@ -953,7 +953,7 @@ DoResizeView(SimView *view, int w, int h)
       fprintf(stderr,
 	      "Sorry, Micropolis can't create pixmap on X display \"%s\".\n",
 	      view->x->display);
-      sim_exit(1); // Just sets tkMustExit and ExitReturn
+      sim_exit(1); /* Just sets tkMustExit and ExitReturn */
       return;
     }
     if (view->x->color) {
@@ -1005,7 +1005,7 @@ DoResizeView(SimView *view, int w, int h)
 	case 24:
 	  /* XXX: TODO: 24 and 32 bit support */
 	  view->pixel_bytes = 4;
-	  //view->pixel_bytes = 3;
+	  /*view->pixel_bytes = 3; */
 	  view->depth = 24;
 	  break;
 
@@ -1020,7 +1020,7 @@ DoResizeView(SimView *view, int w, int h)
 	  view->depth = 0;
 	  break;
 
-	} // switch
+	} /* switch */
 
       } else {
 
@@ -1093,7 +1093,7 @@ DoResizeView(SimView *view, int w, int h)
 
 	case 24:
 	  view->pixel_bytes = 4;
-	  //view->pixel_bytes = 3;
+	  /*view->pixel_bytes = 3; */
 	  view->depth = 24;
 	  bitmap_depth = 32;
 	  bitmap_pad = 32;
@@ -1114,7 +1114,7 @@ DoResizeView(SimView *view, int w, int h)
 	  assert(0); /* Unknown depth */
 	  break;
 
-	} // switch
+	} /* switch */
 
 	view->line_bytes =
 	  view->line_bytes8;
@@ -1199,7 +1199,7 @@ DoAdjustPan(struct SimView *view)
   int last_tile_x = view->tile_x, last_tile_y = view->tile_y;
   int last_tile_width = view->tile_width, last_tile_height = view->tile_height;
   int total_width = view->m_width >>4, total_height = view->m_height >>4;
-//fprintf(stderr, "DoAdjustPan\n");
+/*fprintf(stderr, "DoAdjustPan\n"); */
 
 #ifdef DEBUG_PAN
   printf("AdjustPan window %d %d  ww2 %d wh2 %d  pan %d %d\n",
@@ -1257,7 +1257,7 @@ DoAdjustPan(struct SimView *view)
 #endif
 
   view->overlay_mode = 0;
-//  view->skip = 0;
+/*  view->skip = 0; */
   view->invalid = 1;
   if (SimSpeed == 0) {
     EventuallyRedrawView(view);

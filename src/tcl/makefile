@@ -1,4 +1,5 @@
-# Makefile for HP-UX 11i v3 PA-RISC (HP ANSI C in /opt/ansic/bin, -Ae mode).
+# Makefile for Dell UNIX System V Release 4.0 Issue 2.2 (i386), Dell's cc
+# in ANSI mode (-Xa).
 #
 # This Makefile is for use when distributing Tcl to the outside world.
 # It is normally set up by running the "config" script.  Before modifying
@@ -24,10 +25,10 @@
 
 TCL_LIBRARY =	/usr/local/lib/tcl
 
-CC =		gcc
+CC =		cc -Xa
 
 CFLAGS =	-O -I. -DTCL_LIBRARY=\"${TCL_LIBRARY}\" -DIS_LINUX
-#CFLAGS =	-Ae -g -I. -DTCL_LIBRARY=\"${TCL_LIBRARY}\" -DIS_LINUX
+#CFLAGS =	-g -I. -DTCL_LIBRARY=\"${TCL_LIBRARY}\" -DIS_LINUX
 
 GENERIC_OBJS = \
 	regexp.o \

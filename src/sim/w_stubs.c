@@ -131,7 +131,7 @@ InitGame()
 
 ReallyQuit()
 {
-  sim_exit(0); // Just sets tkMustExit and ExitReturn
+  sim_exit(0); /* Just sets tkMustExit and ExitReturn */
 }
 
 

@@ -1,17 +1,17 @@
 #
-# XPM makefile for Solaris 2.5.1 PowerPC.
+# XPM makefile for Dell UNIX System V Release 4.0 Issue 2.2 (i386).
 #
-# Built with GCC 2.95.3 from /usr/local/bin against the OpenWindows 3.5.1
-# X11R5 headers in /usr/openwin/include. -DSVR4 picks string.h plus the
-# bcopy/bzero macros in XpmI.h.
+# Built with Dell's cc in ANSI mode (-Xa) against Dell's X11R5 headers in
+# /usr/X5/include. -DSVR4 picks string.h plus the bcopy/bzero macros in
+# XpmI.h.
 #
 
-CC = gcc
+CC = cc -Xa
 AR = ar r
 RM = rm -f
 LN = ln -s
 
-XINCLUDE = /usr/openwin/include
+XINCLUDE = /usr/X5/include
 
 CDEBUGFLAGS = -O
 DEFINES = -DZPIPE -DSVR4

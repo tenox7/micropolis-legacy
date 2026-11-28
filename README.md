@@ -31,6 +31,7 @@ Binaries available for:
 
 - Apple A/UX 3.1 (m68k)
 - AViiON DG/UX 4.20 (x86)
+- Dell UNIX SVR4 2.2 (x86)
 - HP-UX 11i-v1 (hppa2)
 - HP-UX 11i-v3 (ia64,hppa2)
 - IBM AIX 4.3, 5.1 (ppc, ia64)
@@ -45,7 +46,6 @@ Binaries available for:
 ## Upcoming
 
 - UnixWare
-- Dell Unix
 - Dynix
 - DG/UX 88k
 - Minix

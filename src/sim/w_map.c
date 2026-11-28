@@ -285,7 +285,7 @@ int DoUpdateMap(SimView *view)
 
   view->updates++;
 
-// fprintf(stderr, "UpdateMaps sim_skips %d skips %d skip %d visible %d\n", sim_skips, view->skips, view->skip, view->visible);
+/* fprintf(stderr, "UpdateMaps sim_skips %d skips %d skip %d visible %d\n", sim_skips, view->skips, view->skip, view->visible); */
 
   if (!view->visible) {
     return 0;
@@ -312,7 +312,7 @@ int DoUpdateMap(SimView *view)
   view->update = 0;
   view->skip = 0;
 
-//  view->invalid = 1;
+/*  view->invalid = 1; */
 
   if (view->invalid || NewMap || ShakeNow) {
 

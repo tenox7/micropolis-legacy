@@ -202,7 +202,7 @@ int loadFile(char *filename)
   UserSoundOn = MiscHis[55];	/* flag for the sound on/off */
   CityTax = MiscHis[56];
   SimSpeed = MiscHis[57];
-  //  sim_skips = sim_skip = 0;
+  /*  sim_skips = sim_skip = 0; */
   ChangeCensus();
   MustUpdateOptions = 1;
 
@@ -388,7 +388,7 @@ LoadScenario(short s)
   }
 
   setAnyCityName(name);
-  //  sim_skips = sim_skip = 0;
+  /*  sim_skips = sim_skip = 0; */
   InvalidateMaps();
   InvalidateEditors();
   setSpeed(3);

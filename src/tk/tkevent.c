@@ -978,7 +978,7 @@ Tk_CreateTimerHandler(milliseconds, proc, clientData)
     return timerPtr->token;
 }
 
-// Added by Don to support finer timer resolution.
+/* Added by Don to support finer timer resolution. */
 /*
  *--------------------------------------------------------------
  *
@@ -1099,7 +1099,7 @@ Tk_DeleteTimerHandler(token)
 	return;
     }
 
-//    fprintf(stderr, "Tk_DeleteTimerHandler called on bogus timer %d\n", token);
+/*    fprintf(stderr, "Tk_DeleteTimerHandler called on bogus timer %d\n", token); */
 }
 
 /*

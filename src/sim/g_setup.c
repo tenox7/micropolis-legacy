@@ -170,7 +170,7 @@ GetObjectXpms(XDisplay *xd, int id, int frames)
       fprintf(stderr,
 	      "Uh oh, Micropolis couldn't read the pixmap file \"%s\".\n",
 	      name);
-      sim_exit(1); // Just sets tkMustExit and ExitReturn
+      sim_exit(1); /* Just sets tkMustExit and ExitReturn */
       return NULL;
     }
   }
@@ -250,7 +250,7 @@ GetViewTiles(SimView *view)
 	  fprintf(stderr,
 		  "Uh oh, Micropolis couldn't read the pixmap file \"%s\".\n",
 		  name);
-	  sim_exit(1); // Just sets tkMustExit and ExitReturn
+	  sim_exit(1); /* Just sets tkMustExit and ExitReturn */
 	  return;
 	}
       }
@@ -267,7 +267,7 @@ GetViewTiles(SimView *view)
 	  fprintf(stderr,
 		  "Uh oh, Micropolis couldn't read the pixmap file \"%s\".\n",
 		  name);
-	  sim_exit(1); // Just sets tkMustExit and ExitReturn
+	  sim_exit(1); /* Just sets tkMustExit and ExitReturn */
 	  return;
 	}
       }
@@ -287,7 +287,7 @@ GetViewTiles(SimView *view)
 	  fprintf(stderr,
 		  "Uh oh, Micropolis couldn't read the pixmap file \"%s\".\n",
 		  name);
-	  sim_exit(1); // Just sets tkMustExit and ExitReturn
+	  sim_exit(1); /* Just sets tkMustExit and ExitReturn */
 	  return;
 	}
 

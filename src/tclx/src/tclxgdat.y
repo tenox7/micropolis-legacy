@@ -232,7 +232,7 @@ static
 yylex()
 {
 #ifndef YYSTYPE
-//#define YYSTYPE extern int
+/*#define YYSTYPE extern int */
 #define YYSTYPE int
 #endif
         YYSTYPE yylval;
@@ -284,7 +284,7 @@ yylex()
         }
 }
 
-//static
+/*static */
 struct table {
         char *name;
         int type, value;

@@ -460,7 +460,7 @@ extern void		Tk_CreateSelHandler _ANSI_ARGS_((Tk_Window tkwin,
 			    ClientData clientData, Atom format));
 extern Tk_TimerToken	Tk_CreateTimerHandler _ANSI_ARGS_((int milliseconds,
 			    Tk_TimerProc *proc, ClientData clientData));
-// Added by Don to support finer timer resolution.
+/* Added by Don to support finer timer resolution. */
 extern Tk_TimerToken	Tk_CreateMicroTimerHandler _ANSI_ARGS_((int seconds,
 			    int microseconds, Tk_TimerProc *proc, ClientData clientData));
 extern Tk_Window	Tk_CreateWindow _ANSI_ARGS_((Tcl_Interp *interp,

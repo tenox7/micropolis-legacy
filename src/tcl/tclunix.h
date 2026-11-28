@@ -102,9 +102,9 @@
 
 extern int errno;
 extern const int sys_nerr;
-//#ifndef IS_LINUX
-//extern char *sys_errlist[];
-//#endif
+/*#ifndef IS_LINUX */
+/*extern char *sys_errlist[]; */
+/*#endif */
 
 /*
  * The type of the status returned by wait varies from UNIX system

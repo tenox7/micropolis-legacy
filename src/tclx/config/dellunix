@@ -1,0 +1,18 @@
+#------------------------------------------------------------------------------
+# Dell UNIX System V Release 4.0 Issue 2.2 (i386): as SINIX-Z, X11R5 in /usr/X5
+#------------------------------------------------------------------------------
+#
+# Sockets live in libsocket/libnsl.  strcasecmp and mkstemp are only in the
+# BSD compatibility library, linked after -lc so libc still wins for the
+# rest.  struct tm carries no tm_zone or tm_gmtoff, so the global "timezone"
+# is used instead.  RAND_MAX is 0x7FFF here, so TCL_32_BIT_RANDOM must stay
+# off, and ar maintains the archive symbol table itself, so there is no
+# ranlib.
+#
+SYS_DEP_FLAGS=-DTCL_POSIX_SIG -DTCL_TIMEZONE_VAR
+LIBS=-lm -lsocket -lnsl -lc /usr/ucblib/libucb.a
+RANLIB_CMD=echo
+MCS_CMD=true
+TCL_TK_LIBS= -L/usr/X5/lib -lX11 -lm -lsocket -lnsl -lc /usr/ucblib/libucb.a
+
+TCL_MAN_SEPARATOR=

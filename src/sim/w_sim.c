@@ -1390,8 +1390,8 @@ int SimCmdQuoteURL(ARGS)
       *to++ = '+';
     } else {
       *to++ = ch;
-    } // if
-  } // while
+    } /* if */
+  } /* while */
 
   *to = '\0';
 

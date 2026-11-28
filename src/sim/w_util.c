@@ -174,7 +174,7 @@ setAnyCityName(char *name)
 
 SetYear(int year)
 {
-  // Must prevent year from going negative, since it screws up the non-floored modulo arithmetic.
+  /* Must prevent year from going negative, since it screws up the non-floored modulo arithmetic. */
   if (year < StartingYear) {
     year = StartingYear;
   }

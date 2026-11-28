@@ -257,10 +257,10 @@ void drawPower(SimView *view)
 				*(img++) = (pix >> 16) & 0xff;
 				if (pixelBytes == 4) {
 				  img++;
-				} // if
-			  } // for x
+				} /* if */
+			  } /* for x */
 			  image += lineBytes;
-			} // for y
+			} /* for y */
 		  }
 		  break;
 
@@ -309,7 +309,7 @@ int dynamicFilter(int col, int row)
     return 1;
   } else {
     return 0;
-  } // if
+  } /* if */
 }
 
 
@@ -319,8 +319,8 @@ void drawDynamic(SimView *view)
     if (tile > 63) {
       if (!dynamicFilter(col, row)) {
 	tile = 0;
-      } // if
-    } // if
+      } /* if */
+    } /* if */
   DRAW_END
 }
 

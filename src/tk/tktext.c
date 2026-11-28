@@ -220,9 +220,9 @@ Tk_TextCmd(clientData, interp, argc, argv)
     textPtr->prevWidth = Tk_Width(new);
     textPtr->prevHeight = Tk_Height(new);
     textPtr->topLinePtr = NULL;
-// Moved down so flags were set right.
-//    TkTextCreateDInfo(textPtr);
-//    TkTextSetView(textPtr, 0, 0);
+/* Moved down so flags were set right. */
+/*    TkTextCreateDInfo(textPtr); */
+/*    TkTextSetView(textPtr, 0, 0); */
     textPtr->selBorder = NULL;
     textPtr->selFgColorPtr = NULL;
     textPtr->exportSelection = 1;
@@ -236,7 +236,7 @@ Tk_TextCmd(clientData, interp, argc, argv)
     textPtr->scanMarkLine = 0;
     textPtr->scanMarkY = 0;
     textPtr->flags = 0;
-    textPtr->updateTimerToken = 0; // Added by Don to optimize rapid updates.
+    textPtr->updateTimerToken = 0; /* Added by Don to optimize rapid updates. */
     TkTextCreateDInfo(textPtr);
     TkTextSetView(textPtr, 0, 0);
 

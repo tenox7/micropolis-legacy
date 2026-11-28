@@ -205,7 +205,7 @@ static int numCopies;		/* Number of calls to XCopyArea to copy part
 static int damagedCopies;	/* Number of times that XCopyAreas didn't
 				 * completely work because some of the source
 				 * information was damaged. */
-static int TextUpdateTime = 100; // Added by Don.
+static int TextUpdateTime = 100; /* Added by Don. */
 
 /*
  * Forward declarations for procedures defined later in this file:
@@ -302,7 +302,7 @@ TkTextFreeDInfo(textPtr)
     Tk_FreeGC(dInfoPtr->copyGC);
     Tk_FreeGC(dInfoPtr->scrollGC);
     if (dInfoPtr->flags & REDRAW_PENDING) {
-//	Tk_CancelIdleCall(DisplayText, (ClientData) textPtr);
+/*	Tk_CancelIdleCall(DisplayText, (ClientData) textPtr); */
         assert(textPtr->updateTimerToken != NULL);
 	if (textPtr->updateTimerToken != NULL) {
 	    Tk_DeleteTimerHandler(textPtr->updateTimerToken);
@@ -1493,7 +1493,7 @@ TkTextRedrawRegion(textPtr, x, y, width, height)
 
     if (!(dInfoPtr->flags & REDRAW_PENDING)) {
 	dInfoPtr->flags |= REDRAW_PENDING;
-//	Tk_DoWhenIdle(DisplayText, (ClientData) textPtr);
+/*	Tk_DoWhenIdle(DisplayText, (ClientData) textPtr); */
 	assert(textPtr->updateTimerToken == NULL);
 	if (textPtr->updateTimerToken == NULL) {
 	    textPtr->updateTimerToken =
@@ -1566,7 +1566,7 @@ TkTextLinesChanged(textPtr, first, last)
      */
 
     if (!(dInfoPtr->flags & REDRAW_PENDING)) {
-//	Tk_DoWhenIdle(DisplayText, (ClientData) textPtr);
+/*	Tk_DoWhenIdle(DisplayText, (ClientData) textPtr); */
         assert(textPtr->updateTimerToken == NULL);
 	if (textPtr->updateTimerToken == NULL) {
 	    textPtr->updateTimerToken =
@@ -1698,7 +1698,7 @@ TkTextRedrawTag(textPtr, line1, ch1, line2, ch2, tagPtr, withTag)
      */
 
     if (!(dInfoPtr->flags & REDRAW_PENDING)) {
-//	Tk_DoWhenIdle(DisplayText, (ClientData) textPtr);
+/*	Tk_DoWhenIdle(DisplayText, (ClientData) textPtr); */
         assert(textPtr->updateTimerToken == NULL);
         if (textPtr->updateTimerToken == NULL) {
 	    textPtr->updateTimerToken =
@@ -1756,7 +1756,7 @@ TkTextRelayoutWindow(textPtr)
     dInfoPtr->topOfEof = dInfoPtr->maxY;
 
     if (!(dInfoPtr->flags & REDRAW_PENDING)) {
-//	Tk_DoWhenIdle(DisplayText, (ClientData) textPtr);
+/*	Tk_DoWhenIdle(DisplayText, (ClientData) textPtr); */
         assert(textPtr->updateTimerToken == NULL);
 	if (textPtr->updateTimerToken == NULL) {
 	    textPtr->updateTimerToken =
@@ -1917,7 +1917,7 @@ TkTextSetView(textPtr, line, pickPlace)
 
     scheduleUpdate:
     if (!(dInfoPtr->flags & REDRAW_PENDING)) {
-//	Tk_DoWhenIdle(DisplayText, (ClientData) textPtr);
+/*	Tk_DoWhenIdle(DisplayText, (ClientData) textPtr); */
         assert(textPtr->updateTimerToken == NULL);
 	if (textPtr->updateTimerToken == NULL) {
 	    textPtr->updateTimerToken =

@@ -104,7 +104,7 @@
 #include <sys/resource.h>
 #ifndef MSDOS
 #ifndef HPUX
-//#include <alloca.h>
+/*#include <alloca.h> */
 #endif
 #include <sys/mman.h>
 #include <netinet/in.h>
@@ -132,7 +132,7 @@
 #include <X11/Xatom.h>
 #include <X11/extensions/XShm.h>
 
-//#include <xpmtk.h>
+/*#include <xpmtk.h> */
 #include <X11/xpm.h>
 
 /* gcc compat workaround! */

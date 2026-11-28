@@ -27,15 +27,15 @@
 #			switch unless your library is in a non-standard place.
 #
 
-CC		= gcc
+CC		= cc -Xa
 
 CFLAGS		= -I. -I$(XINCLUDE) -I$(XLOINCL) -I$(TCL_DIR) -O -DTK_VERSION=\"2.3\" -DUSE_XPM3 -DIS_LINUX
 #CFLAGS		= -I. -I$(XINCLUDE) -I$(TCL_DIR) -g -DTK_VERSION=\"2.3\" -DUSE_XPM3 -DIS_LINUX
 
 TCL_DIR		= ../tcl
-XINCLUDE	= /usr/openwin/include
+XINCLUDE	= /usr/X5/include
 XLOINCL		= ../xpm
-XLIB		= -L/usr/openwin/lib -R/usr/openwin/lib -lX11 ../xpm/libXpm.a -lsocket -lnsl
+XLIB		= -L/usr/X5/lib -lX11 ../xpm/libXpm.a -lsocket -lnsl -lc /usr/ucblib/libucb.a
 
 LIBS = libtk.a $(TCL_DIR)/libtcl.a
 LINKS = $(LIBS) 

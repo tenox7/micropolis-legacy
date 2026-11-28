@@ -1,4 +1,4 @@
-XINCLUDE = /usr/openwin/include
+XINCLUDE = /usr/X5/include
 XPMHOME = ..
 TCLHOME = ../tcl
 TKHOME = ../tk
@@ -6,12 +6,12 @@ TCLXHOME = ../tclx
 TCLLIBRARY = /usr/local/lib/tcl
 TKLIBRARY = /usr/local/lib/tk
 
-CC = gcc
+CC = cc -Xa
 
 OPTFLAGS = -O
 #OPTFLAGS = -g
 
-DEFINES = -DIS_LINUX -DIS_INTEL -DSOLARIS2 -DNET
+DEFINES = -DIS_LINUX -DIS_INTEL -DNET
 
 CFLAGS = $(OPTFLAGS) $(DEFINES) $(INCLUDES)
 
@@ -35,8 +35,9 @@ LIBS =	$(TCLXHOME)/libtk.a \
 	$(TCLXHOME)/libtcl.a \
 	../xpm/libXpm.a \
 	-lm \
-        -L/usr/openwin/lib -R/usr/openwin/lib -lX11 \
-        -lXext -lsocket -lnsl
+        -L/usr/X5/lib -lX11 \
+        -lXext \
+	-lsocket -lnsl -lc /usr/ucblib/libucb.a
 
 SRCS = \
 	sim.c \

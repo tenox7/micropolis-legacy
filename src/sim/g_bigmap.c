@@ -65,7 +65,7 @@ MemDrawBeegMapRect(SimView *view, int x, int y, int w, int h)
 	  tile = LIGHTNINGBOLT;
 	} else {
 	  tile &= LOMASK;
-	} // if
+	} /* if */
 
 	if (
 	    (tile > 63) &&
@@ -73,7 +73,7 @@ MemDrawBeegMapRect(SimView *view, int x, int y, int w, int h)
 	    (dynamicFilter(col + x, row + y) == 0)
 	    ) {
 	  tile = 0;
-	} // if
+	} /* if */
 
 	/* XXX */
 	if (tile == *ha) {
@@ -125,7 +125,7 @@ MemDrawBeegMapRect(SimView *view, int x, int y, int w, int h)
 	    /* XXX: handle different depths */
 	    break;
 
-	  } // switch
+	  } /* switch */
 
 #else
 	  /* Not so un-rolled loop. */
@@ -137,15 +137,15 @@ MemDrawBeegMapRect(SimView *view, int x, int y, int w, int h)
 	      image = (unsigned QUAD *)(((unsigned char *)image) + lineBytes);
 	      mem += 4;
 	    }
-	  } // scope
+	  } /* scope */
 #endif
 
-	} // if
+	} /* if */
 
-      } // for row
+      } /* for row */
       image -= ii;
       map += mm;
-    } // for col
+    } /* for col */
   } else {
     register unsigned short *image, *mem;
 

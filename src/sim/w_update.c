@@ -59,7 +59,7 @@ void UpdateHeads()
 UpdateFunds(void)
 {
   MustUpdateFunds = 1;
-//  Kick();
+/*  Kick(); */
 }
 
 
@@ -88,9 +88,9 @@ ReallyUpdateFunds(void)
 
 doTimeStuff(void)
 {
-//  if ((CityTime >> 2) != LastCityTime) {
+/*  if ((CityTime >> 2) != LastCityTime) { */
     updateDate();
-//  }
+/*  } */
 }
 
 
@@ -123,8 +123,8 @@ updateDate(void)
     sprintf(str, "%s %d", dateStr[m], y);
 
     sprintf(buf,
-	    //"UISetDate {%s} %d %d",
-	    //str, m, y);
+	    /*"UISetDate {%s} %d %d", */
+	    /*str, m, y); */
 	    "UISetDate {%s}",
 	    str);
     Eval(buf);

@@ -54,11 +54,11 @@ DisplaySimDate(ClientData clientData)
   Drawable d;
 
   date->flags &= ~VIEW_REDRAW_PENDING;
-//fprintf(stderr, "DisplaySimDate cleared VIEW_REDRAW_PENDING\n");
+/*fprintf(stderr, "DisplaySimDate cleared VIEW_REDRAW_PENDING\n"); */
 
   assert(date->draw_date_token != 0);
   if (date->draw_date_token != 0) {
-//    Tk_DeleteTimerHandler(date->draw_date_token);
+/*    Tk_DeleteTimerHandler(date->draw_date_token); */
     date->draw_date_token = 0;
   }
 
@@ -88,7 +88,7 @@ EventuallyRedrawDate(SimDate *date)
 	  DisplaySimDate,
 	  (ClientData) date);
       date->flags |= VIEW_REDRAW_PENDING;
-//fprintf(stderr, "EventuallyRedrawDate set VIEW_REDRAW_PENDING\n");
+/*fprintf(stderr, "EventuallyRedrawDate set VIEW_REDRAW_PENDING\n"); */
     }
   }
 }
@@ -126,7 +126,7 @@ SimDateEventProc(ClientData clientData, XEvent *eventPtr)
 	date->draw_date_token = 0;
       }
       date->flags &= ~VIEW_REDRAW_PENDING;
-//fprintf(stderr, "SimDateEventProc cleared VIEW_REDRAW_PENDING\n");
+/*fprintf(stderr, "SimDateEventProc cleared VIEW_REDRAW_PENDING\n"); */
     }
    Tk_EventuallyFree((ClientData) date, DestroySimDate);
   }
@@ -268,7 +268,7 @@ int DateCmdReset(DATE_ARGS)
 
   date->reset = 1;
 
-//  ComputeDateGeometry(date); // ???
+/*  ComputeDateGeometry(date); // ??? */
 
   EventuallyRedrawDate(date);
 
@@ -298,7 +298,7 @@ int DateCmdSet(DATE_ARGS)
     return TCL_ERROR;
   }
 
-//  ComputeDateGeometry(date); // ???
+/*  ComputeDateGeometry(date); // ??? */
 
   EventuallyRedrawDate(date);
 
@@ -517,7 +517,7 @@ DoResizeDate(SimDate *date, int w, int h)
     fprintf(stderr,
 	    "Sorry, Micropolis can't create a pixmap on X display \"%s\".\n",
 	    date->x->display);
-    sim_exit(1); // Just sets tkMustExit and ExitReturn
+    sim_exit(1); /* Just sets tkMustExit and ExitReturn */
     return;
   }
 }

@@ -159,7 +159,7 @@ static Tk_Uid currentUid = NULL;
 static int numIdSearches;
 static int numSlowSearches;
 
-static int CanvasUpdateTime = 200; // Added by Don.
+static int CanvasUpdateTime = 200; /* Added by Don. */
 
 /*
  * Prototypes for procedures defined later in this file:
@@ -1487,7 +1487,7 @@ ConfigureCanvas(interp, canvasPtr, argc, argv, flags)
 }
 
 #if defined(USE_XPM3)
-//#include "xpmtk.h"
+/*#include "xpmtk.h" */
 #include <xpm.h>
 /*
  *--------------------------------------------------------------
@@ -1908,7 +1908,7 @@ CanvasEventProc(clientData, eventPtr)
 	canvasPtr->tkwin = NULL;
 	if (canvasPtr->flags & REDRAW_PENDING) {
 	    canvasPtr->flags &= ~REDRAW_PENDING;
-//	    Tk_CancelIdleCall(DisplayCanvas, (ClientData) canvasPtr);
+/*	    Tk_CancelIdleCall(DisplayCanvas, (ClientData) canvasPtr); */
 	    assert(canvasPtr->updateTimerToken != NULL);
 	    if (canvasPtr->updateTimerToken != NULL) {
 	        Tk_DeleteTimerHandler(canvasPtr->updateTimerToken);
@@ -1978,7 +1978,7 @@ EventuallyRedrawArea(canvasPtr, x1, y1, x2, y2)
 	canvasPtr->redrawY1 = y1;
 	canvasPtr->redrawX2 = x2;
 	canvasPtr->redrawY2 = y2;
-//	Tk_DoWhenIdle(DisplayCanvas, (ClientData) canvasPtr);
+/*	Tk_DoWhenIdle(DisplayCanvas, (ClientData) canvasPtr); */
 	canvasPtr->flags |= REDRAW_PENDING;
 	assert(canvasPtr->updateTimerToken == NULL);
 	if (canvasPtr->updateTimerToken == 0) {

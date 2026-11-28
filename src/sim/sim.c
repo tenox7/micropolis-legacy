@@ -92,7 +92,7 @@ env_init(void)
   if (lost) {
     fprintf(stderr,
 	    "Please check the environment or reinstall Micropolis and try again! Sorry!\n");
-    sim_exit(1); // Just sets tkMustExit and ExitReturn
+    sim_exit(1); /* Just sets tkMustExit and ExitReturn */
     return;
   }
 
@@ -237,12 +237,12 @@ sim_update_maps(void)
     if (view->invalid) {
 #if 1
       if (mustUpdateMap) {
-//fprintf(stderr, "sim_update_maps mustUpdateMap\n");
-//	view->skip = 0;
+/*fprintf(stderr, "sim_update_maps mustUpdateMap\n"); */
+/*	view->skip = 0; */
       }
       if (DoUpdateMap(view)) {
-//          CancelRedrawView(view);
-//	  view->invalid = 1;
+/*          CancelRedrawView(view); */
+/*	  view->invalid = 1; */
       }
 #else
       EventuallyRedrawView(view);
@@ -726,7 +726,7 @@ main(int argc, char *argv[])
     fprintf(stderr,
 "		    5: Tokyo, 6: Detroit, 7: Boston, 8: Rio_de_Janeiro\n");
     fflush(stderr);
-    sim_exit(0); // Just sets tkMustExit and ExitReturn
+    sim_exit(0); /* Just sets tkMustExit and ExitReturn */
   }
 
   if ((!tkMustExit) &&

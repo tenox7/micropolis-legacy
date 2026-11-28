@@ -48,12 +48,12 @@ DisplaySimGraph(ClientData clientData)
 
   graph->flags &= ~VIEW_REDRAW_PENDING;
 
-//fprintf(stderr, "DisplaySimGraph token %d\n", graph->draw_graph_token);
+/*fprintf(stderr, "DisplaySimGraph token %d\n", graph->draw_graph_token); */
 
   assert(graph->draw_graph_token != 0);
 
   if (graph->draw_graph_token != 0) {
-//    Tk_DeleteTimerHandler(graph->draw_graph_token);
+/*    Tk_DeleteTimerHandler(graph->draw_graph_token); */
     graph->draw_graph_token = 0;
   }
 
@@ -83,7 +83,7 @@ EventuallyRedrawGraph(SimGraph *graph)
 	  DisplaySimGraph,
 	  (ClientData) graph);
       graph->flags |= VIEW_REDRAW_PENDING;
-//fprintf(stderr, "EventuallyRedrawGraph token %d\n", graph->draw_graph_token);
+/*fprintf(stderr, "EventuallyRedrawGraph token %d\n", graph->draw_graph_token); */
     }
   }
 }
@@ -115,7 +115,7 @@ SimGraphEventProc(ClientData clientData, XEvent *eventPtr)
     Tcl_DeleteCommand(graph->interp, Tk_PathName(graph->tkwin));
     graph->tkwin = NULL;
     if (graph->flags & VIEW_REDRAW_PENDING) {
-//fprintf(stderr, "SimGraphEventProc Destroy token %d\n", graph->draw_graph_token);
+/*fprintf(stderr, "SimGraphEventProc Destroy token %d\n", graph->draw_graph_token); */
       assert(graph->draw_graph_token != 0);
       if (graph->draw_graph_token != 0) {
 	Tk_DeleteTimerHandler(graph->draw_graph_token);
@@ -426,7 +426,7 @@ doAllGraphs(void)
     scaleValue = 1.0;
   }
 
-  // scaleValue = 0.5; // XXX
+  /* scaleValue = 0.5; // XXX */
 
   drawMonth(ResHis, History10[RES_HIST], scaleValue);
   drawMonth(ComHis, History10[COM_HIST], scaleValue);
@@ -447,7 +447,7 @@ doAllGraphs(void)
     scaleValue = 1.0;
   }
 
-  // scaleValue = 0.5; // XXX
+  /* scaleValue = 0.5; // XXX */
 
   drawMonth(ResHis + 120, History120[RES_HIST], scaleValue);
   drawMonth(ComHis + 120, History120[COM_HIST], scaleValue);
@@ -568,7 +568,7 @@ InitNewGraph(SimGraph *graph)
   graph->borderWidth = 0;
   graph->relief = TK_RELIEF_FLAT;
   graph->draw_graph_token = 0;
-//fprintf(stderr, "InitNewGraph token %d\n", graph->draw_graph_token);
+/*fprintf(stderr, "InitNewGraph token %d\n", graph->draw_graph_token); */
 
   graph->x = FindXDisplay(graph->tkwin);
   IncRefDisplay(graph->x);
@@ -621,7 +621,7 @@ DoResizeGraph(SimGraph *graph, int w, int h)
     fprintf(stderr,
 	    "Sorry, Micropolis can't create a pixmap on X display \"%s\".\n",
 	    graph->x->display);
-    sim_exit(1); // Just sets tkMustExit and ExitReturn
+    sim_exit(1); /* Just sets tkMustExit and ExitReturn */
     return;
   }
 }
