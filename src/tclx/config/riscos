@@ -1,0 +1,13 @@
+#
+# MIPS RISC/os 4.52 (RS2030), BSD environment (xgcc = GCC 2.95.3 with
+# -systype bsd43 and the X11R5 headers). The BSD libc has sigvec but no
+# sigaction, timezone is a function (use tm_gmtoff), and RISC/os has no
+# ranlib (ar keeps the symbol table).
+#
+SYS_DEP_FLAGS=-DTCL_HAVE_SETLINEBUF -DTCL_32_BIT_RANDOM -DTCL_TM_GMTOFF
+LIBS=-lm
+RANLIB_CMD=true
+MCS_CMD=true
+SUPPORT_FLAGS=-DTCL_HAS_TM_ZONE
+TCL_TK_LIBS= -L/usr/X11R5/lib -lX11 -lm
+TCL_MAN_SEPARATOR=

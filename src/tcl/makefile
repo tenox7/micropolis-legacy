@@ -25,7 +25,7 @@
 
 TCL_LIBRARY =	/usr/local/lib/tcl
 
-CC =		cc -Xa
+CC =		xgcc
 
 CFLAGS =	-O -I. -DTCL_LIBRARY=\"${TCL_LIBRARY}\" -DIS_LINUX
 #CFLAGS =	-g -I. -DTCL_LIBRARY=\"${TCL_LIBRARY}\" -DIS_LINUX

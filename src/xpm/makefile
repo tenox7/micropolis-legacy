@@ -1,20 +1,20 @@
 #
-# XPM makefile for Dell UNIX System V Release 4.0 Issue 2.2 (i386).
+# XPM makefile for MIPS RISC/os 4.52 (RS2030).
 #
-# Built with Dell's cc in ANSI mode (-Xa) against Dell's X11R5 headers in
-# /usr/X5/include. -DSVR4 picks string.h plus the bcopy/bzero macros in
-# XpmI.h.
+# Built with xgcc (GCC 2.95.3 in the RISC/os BSD environment) against the
+# X11R5 headers in /usr/X11R5/include. -DSYSV picks string.h plus the
+# bcopy/bzero macros in XpmI.h.
 #
 
-CC = cc -Xa
+CC = xgcc
 AR = ar r
 RM = rm -f
 LN = ln -s
 
-XINCLUDE = /usr/X5/include
+XINCLUDE = /usr/X11R5/include
 
 CDEBUGFLAGS = -O
-DEFINES = -DZPIPE -DSVR4
+DEFINES = -DZPIPE -DSYSV
 
 CFLAGS = $(CDEBUGFLAGS) $(DEFINES) -I. -I$(XINCLUDE)
 

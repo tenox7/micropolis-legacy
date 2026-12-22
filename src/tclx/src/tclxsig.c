@@ -96,6 +96,11 @@ static struct {char *name;
 
 typedef SIG_PROC_RET_TYPE (*signalProcPtr_t) _ANSI_ARGS_((int));
 
+/* 4.3BSD signal.h (RISC/os BSD environment) has no SIG_ERR. */
+#ifndef SIG_ERR
+#define SIG_ERR ((signalProcPtr_t) -1)
+#endif
+
 /*
  * Class of actions that can be set by the signal command.
  */

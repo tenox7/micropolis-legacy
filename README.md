@@ -35,6 +35,7 @@ Binaries available for:
 - HP-UX 11i-v1 (hppa2)
 - HP-UX 11i-v3 (ia64,hppa2)
 - IBM AIX 4.3, 5.1 (ppc, ia64)
+- MIPS RISC/os 4.52 (mips)
 - Motorola SVR4 (m88k)
 - SCO OpenServer 5.0.7 / Open Desktop (x86)
 - SGI IRIX 6.5 (mips)

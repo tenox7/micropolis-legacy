@@ -81,7 +81,11 @@ Tcl_ConvertclockCmd (clientData, interp, argc, argv)
 #endif
 */
 
+#ifdef TCL_TM_GMTOFF
+        zone = -(timeDataPtr->tm_gmtoff / 60);
+#else
         zone = timezone / 60;
+#endif
 
     }
 

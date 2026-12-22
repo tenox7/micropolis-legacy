@@ -1,4 +1,4 @@
-XINCLUDE = /usr/X5/include
+XINCLUDE = /usr/X11R5/include
 XPMHOME = ..
 TCLHOME = ../tcl
 TKHOME = ../tk
@@ -6,12 +6,12 @@ TCLXHOME = ../tclx
 TCLLIBRARY = /usr/local/lib/tcl
 TKLIBRARY = /usr/local/lib/tk
 
-CC = cc -Xa
+CC = xgcc
 
 OPTFLAGS = -O
 #OPTFLAGS = -g
 
-DEFINES = -DIS_LINUX -DIS_INTEL -DNET
+DEFINES = -DIS_LINUX -DNET -Dkey_t=long
 
 CFLAGS = $(OPTFLAGS) $(DEFINES) $(INCLUDES)
 
@@ -34,10 +34,8 @@ CPPFLAGS = $(INCLUDES)
 LIBS =	$(TCLXHOME)/libtk.a \
 	$(TCLXHOME)/libtcl.a \
 	../xpm/libXpm.a \
-	-lm \
-        -L/usr/X5/lib -lX11 \
-        -lXext \
-	-lsocket -lnsl -lc /usr/ucblib/libucb.a
+	-L/usr/X11R5/lib -lXext -lX11 \
+	-lm
 
 SRCS = \
 	sim.c \
@@ -82,7 +80,8 @@ SRCS = \
 	g_cam.c \
 	w_net.c \
 	rand.c \
-	random.c
+	random.c \
+	noshm.c
 
 HEADERS = \
 	headers/mac.h \
