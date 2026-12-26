@@ -1,0 +1,14 @@
+#
+# Sequent DYNIX/ptx 4.1.3 (i386): System V Release 4 with X11R5 on the
+# default paths. Sockets live in libsocket/libnsl, strcasecmp in libsocket.
+# struct tm carries no tm_zone or tm_gmtoff, so the global "timezone" is used
+# instead. RAND_MAX is 0x7FFF, so TCL_32_BIT_RANDOM must stay off, and ar
+# keeps the archive symbol table itself, so there is no ranlib.
+#
+SYS_DEP_FLAGS=-DTCL_POSIX_SIG -DTCL_TIMEZONE_VAR -DTCL_NEED_SYS_SELECT_H -DPTX
+LIBS=-lm -lsocket -lnsl
+RANLIB_CMD=true
+MCS_CMD=true
+TCL_TK_LIBS= -lX11 -lm -lsocket -lnsl
+
+TCL_MAN_SEPARATOR=

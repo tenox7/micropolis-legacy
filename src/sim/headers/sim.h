@@ -98,6 +98,9 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/time.h>
+#ifdef PTX
+#include <sys/select.h>
+#endif
 #include <sys/stat.h>
 #include <sys/file.h>
 #include <sys/ioctl.h>

@@ -1,5 +1,4 @@
-# Makefile for Dell UNIX System V Release 4.0 Issue 2.2 (i386), Dell's cc
-# in ANSI mode (-Xa).
+# Makefile for Sequent DYNIX/ptx 4.1 (i386), Sequent's cc in ANSI mode (-Xa).
 #
 # This Makefile is for use when distributing Tcl to the outside world.
 # It is normally set up by running the "config" script.  Before modifying
@@ -25,9 +24,9 @@
 
 TCL_LIBRARY =	/usr/local/lib/tcl
 
-CC =		xgcc
+CC =		cc -Xa
 
-CFLAGS =	-O -I. -DTCL_LIBRARY=\"${TCL_LIBRARY}\" -DIS_LINUX
+CFLAGS =	-O -I. -DTCL_LIBRARY=\"${TCL_LIBRARY}\" -DIS_LINUX -DPTX -Dmkstemp=mktemp
 #CFLAGS =	-g -I. -DTCL_LIBRARY=\"${TCL_LIBRARY}\" -DIS_LINUX
 
 GENERIC_OBJS = \

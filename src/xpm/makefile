@@ -1,20 +1,19 @@
 #
-# XPM makefile for MIPS RISC/os 4.52 (RS2030).
+# XPM makefile for Sequent DYNIX/ptx 4.1 (i386).
 #
-# Built with xgcc (GCC 2.95.3 in the RISC/os BSD environment) against the
-# X11R5 headers in /usr/X11R5/include. -DSYSV picks string.h plus the
-# bcopy/bzero macros in XpmI.h.
+# Built with Sequent's cc in ANSI mode (-Xa) against the X11R5 headers in
+# /usr/include. -DSVR4 picks string.h plus the bcopy/bzero macros in XpmI.h.
 #
 
-CC = xgcc
+CC = cc -Xa
 AR = ar r
 RM = rm -f
 LN = ln -s
 
-XINCLUDE = /usr/X11R5/include
+XINCLUDE = /usr/include
 
 CDEBUGFLAGS = -O
-DEFINES = -DZPIPE -DSYSV
+DEFINES = -DZPIPE -DSVR4
 
 CFLAGS = $(CDEBUGFLAGS) $(DEFINES) -I. -I$(XINCLUDE)
 

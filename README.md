@@ -38,6 +38,7 @@ Binaries available for:
 - MIPS RISC/os 4.52 (mips)
 - Motorola SVR4 (m88k)
 - SCO OpenServer 5.0.7 / Open Desktop (x86)
+- Sequent DYNIX/ptx 4.1 (x86)
 - SGI IRIX 6.5 (mips)
 - Siemens Reliant UNIX 5.45 (mips)
 - Siemens SINIX-Z 5.42 (x86)
@@ -47,7 +48,6 @@ Binaries available for:
 ## Upcoming
 
 - UnixWare
-- Dynix
 - DG/UX 88k
 - Minix
 - Ultrix

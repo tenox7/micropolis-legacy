@@ -90,6 +90,11 @@
 #else
 #   include <time.h>
 #endif
+
+/* DYNIX/ptx has struct timezone in time.h, not in sys/time.h. */
+#ifdef PTX
+#   include <time.h>
+#endif
 #if TCL_SYS_WAIT_H
 #   include <sys/wait.h>
 #endif
