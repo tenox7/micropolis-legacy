@@ -25,7 +25,7 @@
 # them to us (tcl-project@neosoft.com).  At the end of this file is a
 # description of all the flags that can be set in the config file.
 #
-TCL_CONFIG_FILE=ptx4
+TCL_CONFIG_FILE=mpras
 
 #==============================================================================
 #
@@ -78,7 +78,7 @@ DO_STRIPPING=false
 # compiler and linker.  Also the yacc program you wish to use.
 #
 AR=ar
-XCFLAGS=-Xa
+XCFLAGS=-Hnocopyr -Xa
 XLDFLAGS=
 YACC=yacc
 #YACC=bison -b y

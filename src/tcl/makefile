@@ -24,9 +24,9 @@
 
 TCL_LIBRARY =	/usr/local/lib/tcl
 
-CC =		cc -Xa
+CC =		cc -Hnocopyr -Xa
 
-CFLAGS =	-O -I. -DTCL_LIBRARY=\"${TCL_LIBRARY}\" -DIS_LINUX -DPTX -Dmkstemp=mktemp
+CFLAGS =	-O -I. -DTCL_LIBRARY=\"${TCL_LIBRARY}\" -DIS_LINUX
 #CFLAGS =	-g -I. -DTCL_LIBRARY=\"${TCL_LIBRARY}\" -DIS_LINUX
 
 GENERIC_OBJS = \

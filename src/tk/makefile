@@ -27,15 +27,15 @@
 #			switch unless your library is in a non-standard place.
 #
 
-CC		= cc -Xa
+CC		= cc -Hnocopyr -Xa
 
-CFLAGS		= -I. -I$(XINCLUDE) -I$(XLOINCL) -I$(TCL_DIR) -O -DTK_VERSION=\"2.3\" -DUSE_XPM3 -DIS_LINUX -DPTX
+CFLAGS		= -I. -I$(XINCLUDE) -I$(XLOINCL) -I$(TCL_DIR) -O -DTK_VERSION=\"2.3\" -DUSE_XPM3 -DIS_LINUX
 #CFLAGS		= -I. -I$(XINCLUDE) -I$(TCL_DIR) -g -DTK_VERSION=\"2.3\" -DUSE_XPM3 -DIS_LINUX
 
 TCL_DIR		= ../tcl
-XINCLUDE	= /usr/include
+XINCLUDE	= /usr/X11R6/include
 XLOINCL		= ../xpm
-XLIB		= ../xpm/libXpm.a -lX11 -lsocket -lnsl
+XLIB		= ../xpm/libXpm.a -L/usr/X11R6/lib -lX11 -lsocket -lnsl -lc89
 
 LIBS = libtk.a $(TCL_DIR)/libtcl.a
 LINKS = $(LIBS) 

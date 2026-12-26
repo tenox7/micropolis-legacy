@@ -1,4 +1,4 @@
-XINCLUDE = /usr/include
+XINCLUDE = /usr/X11R6/include
 XPMHOME = ..
 TCLHOME = ../tcl
 TKHOME = ../tk
@@ -6,12 +6,12 @@ TCLXHOME = ../tclx
 TCLLIBRARY = /usr/local/lib/tcl
 TKLIBRARY = /usr/local/lib/tk
 
-CC = cc -Xa
+CC = cc -Hnocopyr -Xa
 
 OPTFLAGS = -O
 #OPTFLAGS = -g
 
-DEFINES = -DIS_LINUX -DIS_INTEL -DPTX -DNET -Drindex=strrchr
+DEFINES = -DIS_LINUX -DIS_INTEL -DNET -Drindex=strrchr
 
 CFLAGS = $(OPTFLAGS) $(DEFINES) $(INCLUDES)
 
@@ -34,8 +34,8 @@ CPPFLAGS = $(INCLUDES)
 LIBS =	$(TCLXHOME)/libtk.a \
 	$(TCLXHOME)/libtcl.a \
 	../xpm/libXpm.a \
-	-lXext -lX11 \
-	-lm -lsocket -lnsl
+	-L/usr/X11R6/lib -lXext -lX11 \
+	-lm -lsocket -lnsl -lc89
 
 SRCS = \
 	sim.c \

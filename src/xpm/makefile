@@ -5,12 +5,12 @@
 # /usr/include. -DSVR4 picks string.h plus the bcopy/bzero macros in XpmI.h.
 #
 
-CC = cc -Xa
+CC = cc -Hnocopyr -Xa
 AR = ar r
 RM = rm -f
 LN = ln -s
 
-XINCLUDE = /usr/include
+XINCLUDE = /usr/X11R6/include
 
 CDEBUGFLAGS = -O
 DEFINES = -DZPIPE -DSVR4

@@ -37,7 +37,8 @@ int DynamicData[32];
       image += lineBytes;
 
 #define ROW1_24(n) \
-      memcpy((char *)image, ((char *)mem) + (n * 4 * 3), (3 * 3)); \
+      memcpy((char *)image, ((char *)mem) + (n * 4 * pixelBytes), \
+	     (3 * pixelBytes)); \
       image += lineBytes;
 
 #define ROW1_32(n) \
