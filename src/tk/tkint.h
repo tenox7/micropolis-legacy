@@ -21,7 +21,8 @@
 
 #ifndef _XLIB_H_
 #include <X11/Xlib.h>
-#ifdef IS_LINUX
+/* Sony NEWS-OS 3 has no Xlibint.h, and Xlib.h (X11R4) has all of it. */
+#if defined(IS_LINUX) && !(defined(sony) && defined(mc68000))
 #include <X11/Xlibint.h>
 #endif
 #endif

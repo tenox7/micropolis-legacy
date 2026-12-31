@@ -91,7 +91,9 @@
 #include <assert.h>
 #include <ctype.h>
 #include <setjmp.h>
+#if !defined(sony) || defined(SYSTYPE_SYSV)	/* Sony NEWS-OS 3 and 4: none */
 #include <malloc.h>
+#endif
 #include <errno.h>
 #include <signal.h>
 #include <math.h>
@@ -101,7 +103,9 @@
 #ifdef PTX
 #include <sys/select.h>
 #endif
+#if !defined(sony) || defined(SYSTYPE_SYSV)	/* no guard: tclunix.h brings it */
 #include <sys/stat.h>
+#endif
 #include <sys/file.h>
 #include <sys/ioctl.h>
 #include <sys/resource.h>
@@ -128,12 +132,18 @@
 #endif
 #endif
 
+#ifndef NEWSOS3
 #include <sys/ipc.h>
 #include <sys/shm.h>
+#endif
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
 #include <X11/Xatom.h>
+#ifdef NEWSOS3
+#include "../newsos3/shm.h"
+#else
 #include <X11/extensions/XShm.h>
+#endif
 
 /*#include <xpmtk.h> */
 #include <X11/xpm.h>

@@ -1,0 +1,15 @@
+# mkinc - make a folder with the headers of Sony NEWS-OS 3 for gcc, on 3.3:
+#   cd newsos3; sh mkinc /where/to
+# It is a copy of /usr/include with the headers that 3.3 does not have
+# (stdlib.h, unistd.h, dirent.h, values.h), and with guards in those that define a
+# struct again when they come twice.
+d=$1; h=`pwd`
+mkdir $d 2>/dev/null
+(cd /usr/include; tar chf - .) | (cd $d; tar xf -)
+cp stdlib.h unistd.h dirent.h values.h $d
+for f in time setjmp pwd grp sys/time sys/times sys/stat sys/wait sys/dir sys/param; do
+	n=`echo $f | sed 's,/,_,g'`
+	(echo "#ifndef NEWSOS3_$n"; echo "#define NEWSOS3_$n"
+	cat /usr/include/$f.h; echo; echo "#endif") >$d/mk.tmp
+	rm -f $d/$f.h; mv $d/mk.tmp $d/$f.h
+done

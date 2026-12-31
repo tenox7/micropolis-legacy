@@ -38,3 +38,13 @@ char *shmat(id, addr, flag) int id; char *addr; int flag; { return (char *)-1; }
 int shmdt(addr) char *addr; { return -1; }
 
 int shmctl(id, cmd, buf) int id, cmd; char *buf; { return -1; }
+
+#ifdef NEWSOS3	/* Sony NEWS-OS 3 has no Shape extension either */
+Bool XShapeQueryExtension(d, event, error)
+     Display *d; int *event, *error;
+{ return False; }
+
+void XShapeCombineMask(d, w, kind, x, y, mask, op)
+     Display *d; Window w; int kind, x, y; Pixmap mask; int op;
+{ }
+#endif

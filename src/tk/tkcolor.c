@@ -440,7 +440,8 @@ ColorInit()
 
 
 int
-Tk_IndexOfScreen(Screen *screen)
+Tk_IndexOfScreen(screen)
+     Screen *screen;
 {
   Display *dpy = DisplayOfScreen(screen);
   int i, nscreens = ScreenCount(dpy);
@@ -454,7 +455,8 @@ Tk_IndexOfScreen(Screen *screen)
 
 
 VisInfo *
-Tk_VisInfo(Screen *screen)
+Tk_VisInfo(screen)
+     Screen *screen;
 {
     Tcl_HashEntry *hashPtr;
     VisInfo *info;
@@ -533,21 +535,24 @@ Tk_VisInfo(Screen *screen)
 
 
 int
-Tk_DefaultDepth(Screen *screen)
+Tk_DefaultDepth(screen)
+     Screen *screen;
 {
     return (Tk_VisInfo(screen)->depth);
 }
 
 
 Visual *
-Tk_DefaultVisual(Screen *screen)
+Tk_DefaultVisual(screen)
+     Screen *screen;
 {
     return (Tk_VisInfo(screen)->visual);
 }
 
 
 Colormap
-Tk_DefaultColormap(Screen *screen)
+Tk_DefaultColormap(screen)
+     Screen *screen;
 {
     return (Tk_VisInfo(screen)->colormap);
 }
@@ -561,14 +566,16 @@ Tk_DefaultRootWindow(Display *dpy)
 
 
 GC
-Tk_DefaultGC(Screen *screen)
+Tk_DefaultGC(screen)
+     Screen *screen;
 {
   return (Tk_VisInfo(screen)->gc);
 }
 
 
 Pixmap
-Tk_DefaultPixmap(Screen *screen)
+Tk_DefaultPixmap(screen)
+     Screen *screen;
 {
   return (Tk_VisInfo(screen)->pixmap);
 }

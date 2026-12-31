@@ -1,0 +1,9 @@
+#
+# Sony NEWS-OS 5 and 6 (System V Release 4), MIPS. See ../../mknewsos.
+#
+SYS_DEP_FLAGS=-DTCL_POSIX_SIG -DTCL_TIMEZONE_VAR
+LIBS=-lm -lsocket -lnsl
+RANLIB_CMD=true
+MCS_CMD=true
+TCL_TK_LIBS= -lX11 -lm -lsocket -lnsl
+TCL_MAN_SEPARATOR=

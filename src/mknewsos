@@ -1,0 +1,78 @@
+# mknewsos - build Micropolis on Sony NEWS-OS: sh mknewsos
+#
+# It runs the makefiles of each folder with the values for NEWS-OS, and makes
+# sim/sim. One program runs on each family:
+#   68k   NEWS-OS 3.2, 3.3 and 4.1C   gcc (cc knows no prototypes)
+#   MIPS  NEWS-OS 4.1R and 4.2.1R     Sony's cc
+#   MIPS  NEWS-OS 5.0.1               as 5.0.2, but the older ECOFF format
+#   MIPS  NEWS-OS 5.0.2 and 6.1       Sony's cc of 5.0.2, in /usr/ccs/bin
+#
+# 68k: gcc 1.42 is a program of 4.1, and a program of 4.1 does not run on 3.2
+# and 3.3. So compile on 4.1C with the headers of 3.3, and link on 3.3:
+#   on 3.3:   cd newsos3; sh mkinc /where/to   (the headers)
+#   on 4.1C:  CC="gcc -nostdinc -I/usr/local/lib/gcc-include -I/where/to" \
+#             sh mknewsos objs
+#   on 3.3:   sh mknewsos link
+#
+# 5.0.1: its cc 2.0 is too old for this. So compile on 4.1R or 4.2.1R with
+# the headers of 5.0.1 (a copy of /usr/include), and link on 5.0.1:
+#   on 4.1R:  SYSV=/where/the/copy/is sh mknewsos objs
+#   on 5.0.1: sh mknewsos link
+LD=${LD-cc}; O=${O-"-O"}; what=${1-all}
+S=${SYSV-}
+if [ -d /usr/ccs ] || [ -n "$S" ]; then
+	PATH=/usr/ccs/bin:$PATH; export PATH
+	TMPDIR=/var/tmp; export TMPDIR	# /tmp is too small for ar
+	# -I alone: not the headers of this system
+	[ -n "$S" ] && CC=${CC-"cc2.11 -Wf,-XNd9000 -USYSTYPE_BSD -DSYSTYPE_SYSV -I -I$S"}
+	CC=${CC-"cc -Xa"}
+	conf=newsos5; X="-DZPIPE -DSVR4 -DNEED_STRCASECMP"
+	D="-DIS_LINUX -DNET"; T=-Dmkstemp=mktemp	# both are only in libucb
+	L="-lXext -lX11 -lsocket -lnsl -lm"; R="ar ts"; N=
+else
+	# 4.1R has two compilers, and cc is the old one, which fails here
+	[ -f /bin/cc2.11 ] && CC=${CC-"cc2.11 -Wf,-XNd9000"}
+	CC=${CC-"cc -Wf,-XNd9000"}; conf=newsos4; X="-DZPIPE"; D="-DIS_LINUX -DNET"
+	L="-lXext -lX11 -lm"; R=ranlib; N=
+	echo mips >mk$$.c	# only a cc for MIPS makes 1 of the word mips
+	if $CC -E mk$$.c | grep '^mips' >/dev/null; then
+		# 68k: NEWS-OS 3 has no shared memory for X
+		conf=newsos3; N=noshm.o; D="$D -DNEWSOS3"
+	fi
+	rm -f mk$$.c
+fi
+if [ $what != link ]; then
+	if [ -n "$S" ]; then	# its stdarg.h needs ANSI C; tcl has a regexp.h
+		cp /usr/include2.11/stdarg.h $S; rm -f $S/regexp.h
+	fi
+	# The cc of 4.1R and 4.2.1R has a cpp from before ANSI C, with no ## and
+	# #, and it keeps a blank before a value: these files are changed to its way, for good
+	if [ $conf = newsos4 ] || [ -n "$S" ]; then
+		for f in tk/tkevent.c sim/headers/macros.h `ls sim/w_*.c`; do
+			egrep '##|#name|HASHED_CMD\(.*, ' $f >/dev/null || continue
+			sed -e 's,##,/**/,g' -e 's/#name/"name"/' -e '/HASHED_CMD(/s/, /,/' $f >mk.tmp && cat mk.tmp >$f
+		done
+		rm -f mk.tmp
+	fi
+	(cd xpm && make CC="$CC" CFLAGS="$O $X -I." ../X11/xpm.h libXpm.a) || exit 1
+	(cd tcl && make CC="$CC" CFLAGS="$O -DIS_LINUX $T -I. -DTCL_LIBRARY=\\\"/usr/local/lib/tcl\\\"" libtcl.a) || exit 1
+	(cd tk && make CC="$CC" CFLAGS="$O -DIS_LINUX -DUSE_XPM3 -DTK_VERSION=\\\"2.3\\\" -I. -I../xpm -I../tcl" libtk.a) || exit 1
+	cp tcl/libtcl.a tk/libtk.a tclx
+	# TclX: its makefiles say include, which NEWS-OS 4's make does not know
+	for d in ucbsrc src tkucbsrc; do
+		(cd tclx/$d && rm -f made.tmp && (cat ../config.mk ../config/$conf
+			sed '/^include/d' makefile) >mk.tmp && make -f mk.tmp CC="$CC" \
+			OPTIMIZE_FLAG="$O -DIS_LINUX" XCFLAGS= made.tmp) || exit 1
+	done
+	(cd sim && make CC="$CC" CFLAGS="$O $D -I./headers -I.. -I../xpm -I../tcl -I../tclx/src -I../tk" \
+		`ls *.c | sed -e '/^noshm/d' -e '/^w_print/d' -e 's/c$/o/'` $N) || exit 1
+	# what the C library of NEWS-OS 3 and 4 does not have
+	Z=; [ $conf = newsos4 ] && Z=-DTCL_HAS_TM_ZONE
+	[ $conf != newsos5 ] && (cd newsos3 && rm -f *.o && $CC $O $Z -I../tcl -c libc.c \
+		../tcl/compat/strstr.c ../tcl/compat/strtod.c ../tcl/compat/strtoul.c \
+		../tclx/ossupp/strftime.c)
+fi
+[ $what = objs ] && exit 0
+for l in xpm/libXpm.a tclx/libtk.a tclx/libtcl.a; do $R $l >/dev/null; done
+[ $conf != newsos5 ] && N="../newsos3/*.o" || N=
+cd sim && $LD -o sim *.o $N ../tclx/libtk.a ../tclx/libtcl.a ../xpm/libXpm.a $L && ls -l sim

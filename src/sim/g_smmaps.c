@@ -13,7 +13,7 @@ int DynamicData[32];
   unsigned QUAD *mem; \
   unsigned QUAD l; \
   int lineBytes = view->line_bytes8; \
-  int pixelBytes = view->pixel_bytes; \
+  int pixelBytes = view->pixel_bytes ? view->pixel_bytes : 1; /* mono: 8 bit */ \
   mp = &Map[0][0]; \
   imageBase = view->x->color ? view->data : view->data8; \
   for (col = 0; col < WORLD_X; col++) { \
@@ -174,7 +174,7 @@ void drawPower(SimView *view)
   unsigned QUAD *mem;
   unsigned QUAD l;
   int lineBytes = view->line_bytes8;
-  int pixelBytes = view->pixel_bytes;
+  int pixelBytes = view->pixel_bytes ? view->pixel_bytes : 1;
 
   int pix;
   int powered, unpowered, conductive;

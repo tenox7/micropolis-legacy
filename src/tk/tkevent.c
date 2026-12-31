@@ -1188,6 +1188,23 @@ Tk_CancelIdleCall(proc, clientData)
 }
 
 /*
+ * select() of Sony NEWS-OS 5.0 (SVR4) leaves the bits set when the time is
+ * over: nothing is ready then.
+ */
+
+static void
+ClearReady()
+{
+    register FileEvent *filePtr;
+
+    for (filePtr = fileList; filePtr != NULL; filePtr = filePtr->nextPtr) {
+	*filePtr->readPtr &= ~filePtr->mask;
+	*filePtr->writePtr &= ~filePtr->mask;
+	*filePtr->exceptPtr &= ~filePtr->mask;
+    }
+}
+
+/*
  *--------------------------------------------------------------
  *
  * Tk_DoOneEvent --
@@ -1449,6 +1466,7 @@ Tk_DoOneEvent(flags)
 	    if (numFound > 0) {
 		goto checkFiles;
 	    }
+	    ClearReady();
 	}
     }
 
@@ -1510,6 +1528,7 @@ Tk_DoOneEvent(flags)
 		timeoutPtr);
     } while ((numFound == -1) && (errno == EINTR));
     if (numFound == 0) {
+	ClearReady();
 	goto checkTime;
     }
     goto checkFiles;

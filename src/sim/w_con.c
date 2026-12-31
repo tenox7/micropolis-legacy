@@ -32,7 +32,7 @@ short _WireTable[16] = {
 
 /* comefrom: check3Border check4Border check5Border processWand */
 int
-ConnecTile(short x, short y, short *TileAdrPtr, short Command)
+ConnecTile(short x, short y, short *TileAdrPtr, short Tool)
 {
   short Tile;
   int result = 1;
@@ -43,7 +43,7 @@ ConnecTile(short x, short y, short *TileAdrPtr, short Command)
   }
 
   /* AutoDoze */
-  if ((Command >= 2) && (Command <= 4)) {
+  if ((Tool >= 2) && (Tool <= 4)) {
 
     if ((autoBulldoze != 0) &&
 	(TotalFunds > 0) &&
@@ -58,7 +58,7 @@ ConnecTile(short x, short y, short *TileAdrPtr, short Command)
     }
   }
 
-  switch (Command) {
+  switch (Tool) {
 
   case 0:	/* Fix zone */
     _FixZone(x, y, TileAdrPtr);

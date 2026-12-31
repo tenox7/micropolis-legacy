@@ -1842,6 +1842,25 @@ UpdateSizeHints(winPtr)
     hintsPtr->max_aspect.y = wmPtr->maxAspect.y;
     hintsPtr->win_gravity = wmPtr->gravity;
     hintsPtr->flags = wmPtr->sizeHintsFlags;
+#if defined(sony) && defined(mc68000)
+    /*
+     * uwm of X11R2 (NEWS-OS 3.2) reads the place and the size from here.
+     */
+
+    hintsPtr->width = (wmPtr->width > 0) ? wmPtr->width : winPtr->reqWidth;
+    hintsPtr->height = (wmPtr->height > 0) ? wmPtr->height : winPtr->reqHeight;
+    hintsPtr->x = wmPtr->x;
+    hintsPtr->y = wmPtr->y;
+    if (wmPtr->flags & WM_NEGATIVE_X) {
+	hintsPtr->x = DisplayWidth(winPtr->display, winPtr->screenNum)
+		- wmPtr->x - hintsPtr->width;
+    }
+    if (wmPtr->flags & WM_NEGATIVE_Y) {
+	hintsPtr->y = DisplayHeight(winPtr->display, winPtr->screenNum)
+		- wmPtr->y - hintsPtr->height;
+    }
+    hintsPtr->flags |= USSize;
+#endif
 
     /*
      * If a window is non-gridded and no minimum or maximum size has

@@ -356,12 +356,15 @@ FindXDisplay(Tk_Window tkwin)
     XSetGraphicsExposures(xd->dpy, xd->gc, False);
 
 #ifndef MSDOS
-    { int major, minor, event, error, pixmaps;
+    { int majorOp, minorOp, event, error, pixmaps;
       if (WireMode ||
+#ifdef sony	/* the mono X server of NEWS-OS 4.1R dies of shared bitmaps */
+	  !xd->color ||
+#endif
 	  (XQueryExtension(xd->dpy, "MIT-SHM", /* Jeez! */
-			   &major, &event, &error) != True) ||
+			   &majorOp, &event, &error) != True) ||
 	  (XShmQueryVersion(xd->dpy,
-			    &major, &minor, &pixmaps) != True)) {
+			    &majorOp, &minorOp, &pixmaps) != True)) {
 	fprintf(stderr,
 		"Darn, X display \"%s\" doesn't support the shared memory extension.\n",
 		xd->display);
@@ -1138,7 +1141,7 @@ DoResizeView(SimView *view, int w, int h)
 	AllocPixels(view->m_height * view->line_bytes, 0);
       view->image =
 	XCreateImage(view->x->dpy, view->x->visual,
-		     bitmap_depth,
+		     view->x->color ? bitmap_depth : 1,
 		     view->x->color ? ZPixmap : XYBitmap,
 		     0, (char *)view->data,
 		     view->m_width, view->m_height,

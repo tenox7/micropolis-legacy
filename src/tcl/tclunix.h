@@ -75,6 +75,16 @@
 
 #endif
 
+#if defined(sony) && !defined(SYSTYPE_SYSV)
+/*
+ * Sony NEWS-OS 3 and 4, a 4.3BSD: "union wait", and no pid_t.
+ */
+#undef TCL_UNION_WAIT
+#define TCL_UNION_WAIT 1
+#undef TCL_PID_T
+#define TCL_PID_T 0
+#endif
+
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>

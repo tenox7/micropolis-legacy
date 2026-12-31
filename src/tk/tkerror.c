@@ -32,7 +32,8 @@ static int initialized = 0;
 static int	ErrorProc _ANSI_ARGS_((Display *display,
 		    XErrorEvent *errEventPtr));
 
-static XErrorHandler defaultHandler;
+static int		(*defaultHandler) _ANSI_ARGS_((Display *display,
+			    XErrorEvent *errEventPtr));
 
 /*
  *--------------------------------------------------------------

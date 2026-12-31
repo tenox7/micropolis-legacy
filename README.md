@@ -25,6 +25,10 @@ Second most common problem is lack of 8-bit color display or visual. Try changin
 
 Edit `res/weditor.tcl` and change "wm maxsize ..."
 
+### Some text is in a typewriter font
+
+The X server has only 100 dpi fonts. In `res/simcity.tcl`, find `Medium` in `FontInfo` and add a line with `{-Adobe-Helvetica-Bold-R-Normal-*-80-100-100-*}`.
+
 ## Currently supported OS
 
 Binaries available for:
@@ -43,6 +47,8 @@ Binaries available for:
 - SGI IRIX 6.5 (mips)
 - Siemens Reliant UNIX 5.45 (mips)
 - Siemens SINIX-Z 5.42 (x86)
+- Sony NEWS-OS 3.2, 3.3, 4.1C (m68k)
+- Sony NEWS-OS 4.1R, 4.2.1R, 5.0.1U, 5.0.2U, 6.1.2 (mips)
 - Sun Solaris 2.5.1 (ppc)
 - Sun Solaris 9 (x86)
 

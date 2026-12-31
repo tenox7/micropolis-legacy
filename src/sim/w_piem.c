@@ -12,7 +12,11 @@ typedef unsigned int size_t;
 #include "tkconfig.h"
 #include "default.h"
 #include "tkint.h"
+#ifdef NEWSOS3
+#include "../newsos3/shm.h"
+#else
 #include <X11/extensions/shape.h>
+#endif
 
 #define PI 3.1415926535897932
 #define TWO_PI 6.2831853071795865

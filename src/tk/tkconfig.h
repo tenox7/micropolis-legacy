@@ -43,7 +43,9 @@
 #include <string.h>
 #include <sys/types.h>
 #include <sys/file.h>
+#if !defined(sony) || !defined(_TCLUNIX)	/* no guard in Sony's */
 #include <sys/stat.h>
+#endif
 #include <sys/time.h>
 #ifdef PTX
 #include <sys/select.h>

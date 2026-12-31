@@ -114,6 +114,37 @@ static char hexChars[] = "0123456789abcdefx\\";
 static void		FontInit _ANSI_ARGS_((void));
 static void		SetFontMetrics _ANSI_ARGS_((TkFont *fontPtr));
 
+#if defined(sony) && defined(mc68000)
+/*
+ * The X server of Sony NEWS-OS 3.2 is X11R2: no font has a long name such
+ * as -Adobe-Helvetica-Bold-R-Normal-*-120-75-75-*, but it has the short
+ * ones, in 5 sizes: helvetica12b (b is bold, i is italic).
+ */
+
+static XFontStruct *
+LoadX11R2Font(display, name)
+    Display *display;
+    char *name;
+{
+    static int sizes[] = {8, 10, 12, 16, 22};
+    char weight[32], slant[32], buf[64];
+    int size, res, i;
+
+    res = 75;
+    if (sscanf(name, "-Adobe-Helvetica-%31[^-]-%31[^-]-Normal-*-%d-%d",
+	    weight, slant, &size, &res) < 3) {
+	return NULL;
+    }
+    size = size * res / 100;	/* they are as big as those for 100 dpi */
+    for (i = 0; (i < 4) && (size > sizes[i]*10 + 10); i++) {
+	/* Empty loop body */
+    }
+    sprintf(buf, "helvetica%d%s%s", sizes[i],
+	    (*weight == 'B') ? "b" : "", (*slant == 'R') ? "" : "i");
+    return XLoadQueryFont(display, buf);
+}
+#endif
+
 /*
  *----------------------------------------------------------------------
  *
@@ -175,6 +206,11 @@ Tk_GetFontStruct(interp, tkwin, name)
      */
 
     fontStructPtr = XLoadQueryFont(nameKey.display, name);
+#if defined(sony) && defined(mc68000)
+    if (fontStructPtr == NULL) {
+	fontStructPtr = LoadX11R2Font(nameKey.display, name);
+    }
+#endif
     if (fontStructPtr == NULL) {
 	Tcl_DeleteHashEntry(nameHashPtr);
 	Tcl_AppendResult(interp, "font \"", name, "\" doesn't exist",

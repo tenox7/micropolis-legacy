@@ -81,10 +81,21 @@ Tcl_ConvertclockCmd (clientData, interp, argc, argv)
 #endif
 */
 
+#ifdef NEWSOS3
+        /* NEWS-OS 3 has no zone in struct tm: ask the kernel */
+        {
+            struct timeval  now;
+            struct timezone tz;
+
+            gettimeofday (&now, &tz);
+            zone = tz.tz_minuteswest - (timeDataPtr->tm_isdst ? 60 : 0);
+        }
+#else
 #ifdef TCL_TM_GMTOFF
         zone = -(timeDataPtr->tm_gmtoff / 60);
 #else
         zone = timezone / 60;
+#endif
 #endif
 
     }
