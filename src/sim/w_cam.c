@@ -790,7 +790,7 @@ DoUpdateCam(SimCam *scam)
 cam_command_init()
 {
   int new;
-  extern int TileCamCmd(CLIENT_ARGS);
+  extern int TileCamCmd();
 
   Tcl_CreateCommand(tk_mainInterp, "camview", CamCmd,
 		    (ClientData)MainWindow, (void (*)()) NULL);

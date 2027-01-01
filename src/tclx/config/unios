@@ -1,0 +1,10 @@
+#
+# OMRON UniOS-U (System V Release 2 with BSD sockets), 68k. See ../../mkunios.
+#
+SYS_DEP_FLAGS=-DTCL_32_BIT_RANDOM -DTCL_IEEE_FP_MATH -DTCL_NO_ITIMER
+LIBS=-lm
+RANLIB_CMD=true
+MCS_CMD=true
+SUPPORT_FLAGS=
+TCL_TK_LIBS= -lX11 -lm
+TCL_MAN_SEPARATOR=

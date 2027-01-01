@@ -495,7 +495,9 @@ DelayedMap(ClientData clientData)
   if (MainWindow == NULL) {
     return;
   }
+#ifndef UNIOS	/* uwm asks for the place of this empty window */
   Tk_MapWindow(MainWindow);
+#endif
 }
 
 

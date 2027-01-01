@@ -44,6 +44,11 @@
 typedef struct Tk_ErrorHandler_ *Tk_ErrorHandler;
 typedef struct Tk_TimerToken_ *Tk_TimerToken;
 typedef struct Tk_Window_ *Tk_Window;
+#ifdef UNIOS	/* its cc compares no pointers to a struct that it does not know */
+struct Tk_Window_ {
+    int unused;
+};
+#endif
 typedef struct Tk_3DBorder_ *Tk_3DBorder;
 typedef struct Tk_BindingTable_ *Tk_BindingTable;
 

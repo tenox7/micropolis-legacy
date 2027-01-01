@@ -1,0 +1,49 @@
+# mkunios - build Micropolis on OMRON UniOS-U 1.40 (LUNA-68K): sh mkunios
+#
+# It runs the makefiles of each folder with the values for UniOS-U, and makes
+# sim/sim. cc is from before ANSI C: unios/kcc is the way around that, and
+# unios has the headers and calls that UniOS-U lacks.
+h=`pwd`; CC="sh $h/unios/kcc"; O=-O; M=$h/unios
+cc -O -o unios/knr unios/knr.c || exit 1
+# headers with no guard: a struct comes twice
+for f in time pwd fcntl sys/time sys/times sys/stat sys/wait sys/file sys/param; do
+	n=`echo $f | sed 's,/,_,g'`
+	(echo "#ifndef UNIOS_$n"; echo "#define UNIOS_$n"
+	case $f in
+	time)	# has the structs of sys/time.h too
+		echo "#include <sys/time.h>"
+		sed '/NFS-9100/,/NFS-9100/d' /usr/include/time.h ;;
+	sys/time) cat /usr/include/sys/time.h unios/fdset.h ;;
+	*)	cat /usr/include/$f.h ;;
+	esac; echo "#endif") >unios/$f.h
+done
+# X11R4's fields, types and calls, for Tk
+[ -d unios/X11 ] || mkdir unios/X11
+(sed 's/^.*max_aspect;/&	int base_width, base_height, win_gravity;/' /usr/include/X11/Xutil.h
+cat unios/xutil4.h) >unios/X11/Xutil.h
+# cpp is from before ANSI C too, with no ## and #, and it keeps a blank
+# before a value: these files are changed to its way, for good
+for f in tk/tkevent.c sim/headers/macros.h `ls sim/w_*.c`; do
+	egrep '##|#name|HASHED_CMD\(.*, ' $f >/dev/null || continue
+	sed -e 's,##,/**/,g' -e 's/#name/"name"/' -e '/HASHED_CMD(/s/, /,/' $f >mk.tmp && mv -f mk.tmp $f || exit 1
+done
+[ "$1" = prep ] && exit 0
+X="-DXCreateImage=uXCreateImage -DXPutImage=uXPutImage -DXGetImage=uXGetImage"
+[ -d X11 ] || mkdir X11	# make stops without it
+(cd xpm && make CC="$CC" CFLAGS="$O $X -DZPIPE -I." ../X11/xpm.h libXpm.a) || exit 1
+(cd tcl && make CC="$CC" CFLAGS="$O -DIS_LINUX -I. -DTCL_LIBRARY=\\\"/usr/local/lib/tcl\\\"" libtcl.a) || exit 1
+(cd tk && make CC="$CC" CFLAGS="$O $X -DIS_LINUX -DUSE_XPM3 -DTK_VERSION=\\\"2.3\\\" -I. -I../xpm -I../tcl" libtk.a) || exit 1
+cp tcl/libtcl.a tk/libtk.a tclx
+# TclX: its makefiles say include, which make does not know
+for d in ucbsrc src tkucbsrc; do
+	(cd tclx/$d && rm -f made.tmp && (cat ../config.mk ../config/unios
+		sed '/^include/d' makefile) >mk.tmp && make -f mk.tmp CC="$CC" \
+		OPTIMIZE_FLAG="$O $X -DIS_LINUX" XCFLAGS= made.tmp) || exit 1
+done
+# NEWSOS3: no shared memory and no shapes, as on Sony NEWS-OS 3
+(cd sim && make CC="$CC" CFLAGS="$O $X -DIS_LINUX -DNET -DNEWSOS3 -I./headers -I.. -I../xpm -I../tcl -I../tclx/src -I../tk" \
+	`ls *.c | sed -e '/^w_print/d' -e 's/c$/o/'`) || exit 1
+(cd unios && rm -f *.o && for f in libc.c ximage.c xr4.c ../tcl/compat/strstr.c \
+	../tcl/compat/strtoul.c ../tclx/ossupp/strftime.c; do
+	$CC -c $O -I../tcl $f || exit 1; done) || exit 1
+cd sim && cc -s -o sim *.o ../unios/*.o ../tclx/libtk.a ../tclx/libtcl.a ../xpm/libXpm.a -lX11 -lm && ls -l sim

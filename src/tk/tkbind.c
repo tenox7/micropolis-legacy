@@ -20,6 +20,9 @@ static char rcsid[] = "$Header: /user6/ouster/wish/RCS/tkBind.c,v 1.48 92/08/10 
 
 #include "tkconfig.h"
 #include "tkint.h"
+#ifdef UNIOS
+#include <X11/keysym.h>
+#endif
 
 /*
  * The structure below represents a binding table.  A binding table

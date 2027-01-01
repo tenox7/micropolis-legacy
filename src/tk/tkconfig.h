@@ -57,10 +57,12 @@
 #   include <tclhash.h>
 #endif
 #include <X11/Xlib.h>
+#include <X11/Xatom.h>
+#ifndef UNIOS	/* its cpp takes only so many defines: see tkbind.c, tkcursor.c */
 #include <X11/cursorfont.h>
 #include <X11/keysym.h>
-#include <X11/Xatom.h>
 #include <X11/Xproto.h>
+#endif
 #include <X11/Xresource.h>
 #include <X11/Xutil.h>
 

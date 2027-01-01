@@ -1,0 +1,18 @@
+# kcc - OMRON UniOS-U's cc, from before ANSI C, for these sources:
+#   sh kcc -c [-O] [-D...] [-I...] file.c
+# cpp, then knr.c (here) for the function heads, then cc.
+D=; O=; U=`dirname $0`
+for a do
+	case $a in
+	-[DIU]*) D="$D $a" ;;
+	-O) O=-O ;;
+	*.c) f=$a ;;
+	esac
+done
+b=`basename $f .c`; t=k$$
+/lib/cpp -Dunix -Dm68k -DUNIOS -I$U $D $f >$t.c &&
+	$U/knr <$t.c >$t.i && cc $O -c $t.i 2>$t.e; r=$?
+grep -v ': warning: illegal' $t.e	# a pointer for another one
+[ $r = 0 ] && mv $t.o $b.o
+rm -f $t.c $t.i $t.o $t.e
+exit $r

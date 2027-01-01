@@ -21,6 +21,9 @@ static char rcsid[] = "$Header: /user6/ouster/wish/RCS/tkCursor.c,v 1.12 91/10/3
 
 #include "tkconfig.h"
 #include "tkint.h"
+#ifdef UNIOS
+#include <X11/cursorfont.h>
+#endif
 
 /*
  * One of the following data structures exists for each cursor that is

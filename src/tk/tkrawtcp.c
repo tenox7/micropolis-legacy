@@ -452,7 +452,14 @@ inet_connect(host, service,server)
     
     hostent = gethostbyname(host);
     if (hostent == NULL) {
+#ifdef UNIOS	/* as in 4.2BSD: a struct, and one address in a hostent */
+	struct in_addr in;
+
+	in = inet_addr(host);
+	hostaddr = in.s_addr;
+#else
 	hostaddr = inet_addr(host);
+#endif
 	if (hostaddr == -1) {
 	    if (server && !strlen(host)) 
 		hostaddr = INADDR_ANY;
@@ -461,9 +468,13 @@ inet_connect(host, service,server)
 		return -1;
 	    }
 	}	
+#ifdef UNIOS
+	_hostent.h_addr = (char *)&hostaddr;
+#else
 	_hostent.h_addr_list = (char **)hostaddrPtr;
 	_hostent.h_addr_list[0] = (char *)&hostaddr;
 	_hostent.h_addr_list[1] = NULL;
+#endif
 	_hostent.h_length = sizeof(hostaddr);
 	_hostent.h_addrtype = AF_INET;
 	hostent = &_hostent;
@@ -492,7 +503,11 @@ inet_connect(host, service,server)
     
     sockaddr.sin_family = AF_INET;
     memcpy((char *)&(sockaddr.sin_addr.s_addr),
+#ifdef UNIOS
+	   (char *) hostent->h_addr,
+#else
 	   (char *) hostent->h_addr_list[0],
+#endif
 	   (size_t) hostent->h_length);
     sockaddr.sin_port = servent->s_port;
     

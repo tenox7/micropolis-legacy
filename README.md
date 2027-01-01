@@ -42,6 +42,7 @@ Binaries available for:
 - MIPS RISC/os 4.52 (mips)
 - Motorola SVR4 (m88k)
 - NCR MP-RAS 3.02 (x86)
+- OMRON UniOS-U 1.40 (m68k)
 - SCO OpenServer 5.0.7 / Open Desktop (x86)
 - Sequent DYNIX/ptx 4.1 (x86)
 - SGI IRIX 6.5 (mips)

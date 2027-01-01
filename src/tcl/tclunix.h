@@ -75,9 +75,10 @@
 
 #endif
 
-#if defined(sony) && !defined(SYSTYPE_SYSV)
+#if (defined(sony) && !defined(SYSTYPE_SYSV)) || defined(UNIOS)
 /*
- * Sony NEWS-OS 3 and 4, a 4.3BSD: "union wait", and no pid_t.
+ * Sony NEWS-OS 3 and 4, a 4.3BSD, and OMRON UniOS-U: "union wait", and no
+ * pid_t.
  */
 #undef TCL_UNION_WAIT
 #define TCL_UNION_WAIT 1

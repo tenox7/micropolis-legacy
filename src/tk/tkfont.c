@@ -145,6 +145,31 @@ LoadX11R2Font(display, name)
 }
 #endif
 
+#ifdef UNIOS
+/*
+ * OMRON UniOS-U has no fonts with the names of X11R3: variable is Helvetica
+ * bold of 12 points, vg-13 is near to the medium one.
+ */
+
+static XFontStruct *
+LoadX11R2Font(display, name)
+    Display *display;
+    char *name;
+{
+    char weight[32], slant[32];
+    int size;
+
+    if (sscanf(name, "-Adobe-Helvetica-%31[^-]-%31[^-]-Normal-*-%d",
+	    weight, slant, &size) < 3) {
+	return NULL;
+    }
+    if (size > 160) {
+	return XLoadQueryFont(display, (*weight == 'B') ? "vgb-25" : "vg-25");
+    }
+    return XLoadQueryFont(display, (*weight == 'B') ? "variable" : "vg-13");
+}
+#endif
+
 /*
  *----------------------------------------------------------------------
  *
@@ -206,7 +231,7 @@ Tk_GetFontStruct(interp, tkwin, name)
      */
 
     fontStructPtr = XLoadQueryFont(nameKey.display, name);
-#if defined(sony) && defined(mc68000)
+#if (defined(sony) && defined(mc68000)) || defined(UNIOS)
     if (fontStructPtr == NULL) {
 	fontStructPtr = LoadX11R2Font(nameKey.display, name);
     }

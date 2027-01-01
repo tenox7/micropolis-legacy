@@ -222,7 +222,7 @@ MapCmdViewAt(VIEW_ARGS)
 map_command_init()
 {
   int new;
-  extern int TileViewCmd(CLIENT_ARGS);
+  extern int TileViewCmd();
 
   Tcl_CreateCommand(tk_mainInterp, "mapview", TileViewCmd,
 		    (ClientData)MainWindow, (void (*)()) NULL);

@@ -1842,9 +1842,10 @@ UpdateSizeHints(winPtr)
     hintsPtr->max_aspect.y = wmPtr->maxAspect.y;
     hintsPtr->win_gravity = wmPtr->gravity;
     hintsPtr->flags = wmPtr->sizeHintsFlags;
-#if defined(sony) && defined(mc68000)
+#if (defined(sony) && defined(mc68000)) || defined(UNIOS)
     /*
-     * uwm of X11R2 (NEWS-OS 3.2) reads the place and the size from here.
+     * uwm of X11R2 (NEWS-OS 3.2) and X11R3 (UniOS-U) reads the place and
+     * the size from here.
      */
 
     hintsPtr->width = (wmPtr->width > 0) ? wmPtr->width : winPtr->reqWidth;
